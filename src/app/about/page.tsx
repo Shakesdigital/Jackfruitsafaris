@@ -61,7 +61,7 @@ export default async function AboutPage() {
       icon: "sprout",
       title: "Why the name Jackfruit",
       body:
-        "The jackfruit is common and beloved across Uganda. It symbolises local abundance, generosity, and the everyday discoveries that authentic travel is made of.",
+        "The jackfruit grows across Uganda — one heavy fruit holding dozens of golden segments inside a single rind. That abundance is where our name comes from. Jackfruit Safaris stands for the many fruits of authentic travel in Uganda: local generosity, everyday discoveries on red-dirt roads, the chimpanzee call at dawn, the Nile sunrise, the guide who becomes a friend. One journey, many moments — that is the jackfruit spirit we build every safari around.",
     },
     {
       icon: "map",
@@ -112,17 +112,21 @@ export default async function AboutPage() {
   );
 
   // ---- Staff data ------------------------------------------------------
-  const staffToDisplay = (cmsTeamMembers && cmsTeamMembers.length > 0
+  // Only show Elvis Omeri, Founder & CEO
+  const allStaff = (cmsTeamMembers && cmsTeamMembers.length > 0
     ? cmsTeamMembers
     : teamMembers
   ) as TeamMember[];
+  const staffToDisplay = allStaff.filter(
+    (m) => m.name.toLowerCase().includes("elvis") && m.name.toLowerCase().includes("omeri")
+  );
 
-  const staffHeading = staffIntroSection?.title || "Staff at Jackfruit Safaris";
-  const staffEyebrow = staffIntroSection?.subtitle || "Our team";
+  const staffHeading = staffIntroSection?.title || "Founder & CEO";
+  const staffEyebrow = staffIntroSection?.subtitle || "Leadership";
   const staffDescription = getSectionText(
     staffIntroSection,
     "intro",
-    "Our team are Ugandan locals who know these parks, roads, and communities personally. From founder Elvis's guiding philosophy to our drivers' safety expertise, every role is rooted in authentic experience and guest care.",
+    "Elvis Omeri founded Jackfruit Safaris from his roots in Jinja. A former orphan who grew up to become a professional guide, he built the company so that every safari creates opportunity — for travelers discovering Uganda, and for the children who call it home.",
   );
   const staffCtaLabel = getSectionText(
     staffIntroSection,
@@ -284,7 +288,7 @@ export default async function AboutPage() {
         </Link>
       </Section>
 
-      {/* Staff at Jackfruit Safaris */}
+      {/* Founder & CEO */}
       <Section
         eyebrow={staffEyebrow}
         title={staffHeading}
@@ -295,50 +299,59 @@ export default async function AboutPage() {
           />
         }
       >
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {staffToDisplay.map((member) => (
-            <article
-              key={member.slug}
-              className="group rounded-[var(--brand-radius)] border border-black/10 bg-white p-6 text-center transition-shadow hover:shadow-lg"
-            >
-              {member.photo_url ? (
-                <img
-                  src={member.photo_url}
-                  alt={member.name}
-                  className="mx-auto mb-4 h-24 w-24 rounded-full object-cover ring-2 ring-black/10"
-                  loading="lazy"
-                  decoding="async"
-                  sizes="96px"
-                />
-              ) : (
-                <div className="mx-auto mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
-                  <Users size={32} />
-                </div>
-              )}
-              <h3 className="text-fluid-lg font-black text-[var(--foreground)]">
-                {member.name}
+        <div className="flex justify-center">
+          {staffToDisplay.length > 0 ? (
+            <>
+              {staffToDisplay.map((member) => (
+                <article
+                  key={member.slug}
+                  className="max-w-sm w-full rounded-[var(--brand-radius)] border border-black/10 bg-white p-6 text-center shadow-sm"
+                >
+                  {member.photo_url ? (
+                    <img
+                      src={member.photo_url}
+                      alt={member.name}
+                      className="mx-auto mb-4 h-28 w-28 rounded-full object-cover ring-2 ring-black/10"
+                      loading="eager"
+                      decoding="async"
+                      sizes="112px"
+                    />
+                  ) : (
+                    <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
+                      <Users size={40} />
+                    </div>
+                  )}
+                  <h3 className="text-fluid-xl font-black text-[var(--foreground)]">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 text-fluid-base font-bold text-[var(--brand-secondary)]">
+                    {member.position}
+                  </p>
+                  {member.bio && (
+                    <CmsRichText
+                      className="mt-4 text-fluid-sm leading-7 text-[var(--brand-muted-text)]"
+                      html={member.bio}
+                    />
+                  )}
+                </article>
+              ))}
+            </>
+          ) : (
+            <article className="max-w-sm w-full rounded-[var(--brand-radius)] border border-black/10 bg-white p-6 text-center shadow-sm">
+              <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
+                <Users size={40} />
+              </div>
+              <h3 className="text-fluid-xl font-black text-[var(--foreground)]">
+                Elvis Omeri
               </h3>
-              <p className="mt-1 text-fluid-sm font-bold text-[var(--brand-secondary)]">
-                {member.position}
+              <p className="mt-1 text-fluid-base font-bold text-[var(--brand-secondary)]">
+                Founder & CEO
               </p>
-              {member.bio && (
-                <CmsRichText
-                  className="mt-3 text-fluid-xs leading-6 text-[var(--brand-muted-text)]"
-                  html={member.bio}
-                />
-              )}
-              {member.email && (
-                <p className="mt-2 text-fluid-xs text-[var(--brand-muted-text)]">
-                  <a
-                    href={`mailto:${member.email}`}
-                    className="hover:text-[var(--brand-primary)]"
-                  >
-                    {member.email}
-                  </a>
-                </p>
-              )}
+              <p className="mt-4 text-fluid-sm leading-7 text-[var(--brand-muted-text)]">
+                Elvis founded Jackfruit Safaris from his roots in Jinja. A former orphan who grew up to become a professional guide, he built the company so that every safari creates opportunity — for travelers discovering Uganda, and for the children who call it home.
+              </p>
             </article>
-          ))}
+          )}
         </div>
 
         <div className="mt-10 flex justify-center">
