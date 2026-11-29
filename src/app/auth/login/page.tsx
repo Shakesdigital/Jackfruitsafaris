@@ -17,6 +17,13 @@ export default async function LoginPage({
     <div className="flex min-h-screen items-center justify-center bg-gray-50">
       <div className="w-full max-w-md space-y-8 rounded-lg bg-white p-8 shadow">
         <div>
+          <img
+            src="/images/jackfruit-safaris-logo-transparent.png"
+            alt="Jackfruit Safaris logo"
+            className="mx-auto mb-4 h-20 w-auto"
+            width="135"
+            height="80"
+          />
           <h1 className="text-2xl font-bold text-center text-gray-900">
             Jackfruit Safaris Admin
           </h1>

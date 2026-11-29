@@ -59,7 +59,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       >
         {/* Sidebar header with close button on mobile */}
         <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-200 lg:border-b-0">
-          <h1 className="text-xl font-bold text-gray-900">Admin Panel</h1>
+          <div className="flex items-center gap-2">
+            <img
+              src="/images/jackfruit-safaris-logo-transparent.png"
+              alt="Jackfruit Safaris logo"
+              className="h-9 w-auto"
+              width="61"
+              height="36"
+            />
+            <h1 className="text-xl font-bold text-gray-900">Admin Panel</h1>
+          </div>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
@@ -122,7 +131,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         >
           <Menu size={20} />
         </button>
-        <h1 className="text-lg font-bold text-gray-900">Admin Panel</h1>
+        <div className="flex items-center gap-2">
+          <img
+            src="/images/jackfruit-safaris-logo-transparent.png"
+            alt="Jackfruit Safaris logo"
+            className="h-7 w-auto"
+            width="47"
+            height="28"
+          />
+          <h1 className="text-lg font-bold text-gray-900">Admin Panel</h1>
+        </div>
         <div className="w-10" />
       </div>
 

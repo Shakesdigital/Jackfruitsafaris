@@ -13,6 +13,8 @@ export function OrganizationJsonLd() {
       addressCountry: "UG",
     },
     url: "https://jackfruitsafarisuganda.com/",
+    logo: "https://jackfruitsafarisuganda.com/images/jackfruit-safaris-logo.png",
+    image: "https://jackfruitsafarisuganda.com/images/jackfruit-safaris-logo.png",
   };
 
   return (

@@ -70,21 +70,15 @@ function HeaderInner({
           className="flex items-center gap-3 sm:gap-4"
           aria-label={`${businessName} - Home`}
         >
-          {settings?.logo_url ? (
-            <img
-              src="/images/jackfruit-safaris-logo.png"
-              alt={`${businessName} logo`}
-              className="h-10 w-auto object-contain sm:h-12"
-              width="96"
-              height="48"
-              loading="eager"
-              decoding="async"
-            />
-          ) : (
-            <span className="flex logo-responsive items-center justify-center rounded-full bg-[var(--brand-accent)] text-xl font-black text-[var(--foreground)]">
-              J
-            </span>
-          )}
+          <img
+            src="/images/jackfruit-safaris-logo-transparent.png"
+            alt={`${businessName} logo`}
+            className="h-10 w-auto object-contain sm:h-12"
+            width="81"
+            height="48"
+            loading="eager"
+            decoding="async"
+          />
           <span className="leading-tight hidden sm:block">
             <span className="block text-fluid-sm font-black uppercase tracking-[0.18en] text-[var(--foreground)]">
               {settings?.business_name || "Jackfruit"}

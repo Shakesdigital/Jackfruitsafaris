@@ -381,12 +381,6 @@ img {
 .show-desktop { display: none; }
 @media (min-width: 1024px) { .show-desktop { display: block; } }
 
-/* Logo sizing - professional standards */
-.logo-responsive {
-  width: clamp(48px, 6vw + 30px, 72px);
-  height: clamp(48px, 6vw + 30px, 72px);
-}
-
 /* Safe area for notched devices */
 .safe-area-inset-bottom {
   padding-bottom: env(safe-area-inset-bottom);

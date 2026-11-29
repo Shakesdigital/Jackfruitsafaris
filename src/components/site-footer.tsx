@@ -34,21 +34,15 @@ export async function SiteFooter({ settings }: { settings?: PublicSiteSettings |
             className="mb-2 inline-flex"
             aria-label={`${settings?.business_name || "Jackfruit Safaris"} - Home`}
           >
-            {settings?.logo_url ? (
-              <img
-                src="/images/jackfruit-safaris-logo.png"
-                alt={`${settings?.business_name || "Jackfruit Safaris"} logo`}
-                className="h-14 w-auto rounded-lg bg-white p-1 object-contain shadow-sm sm:h-16"
-                width="128"
-                height="64"
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <span className="flex logo-responsive items-center justify-center rounded-full bg-[var(--brand-accent)] text-3xl font-black text-[var(--foreground)]">
-                J
-              </span>
-            )}
+            <img
+              src="/images/jackfruit-safaris-logo-transparent.png"
+              alt={`${settings?.business_name || "Jackfruit Safaris"} logo`}
+              className="h-14 w-auto object-contain sm:h-16"
+              width="108"
+              height="64"
+              loading="lazy"
+              decoding="async"
+            />
           </Link>
           <p className="mt-2 text-fluid-sm leading-7" style={{ color: "var(--footer-muted-text)" }}>
             {settings?.footer_about ||
