@@ -58,20 +58,20 @@ export function HeroSection({
       <div className="relative container-responsive flex min-h-[inherit] items-center py-10 sm:py-14 lg:py-18">
         <div className="max-w-lg lg:max-w-md">
           {eyebrow && (
-            <p className="gold-rule text-fluid-sm font-medium text-[var(--brand-secondary)]">
+            <p className="gold-rule text-fluid-sm font-medium text-white/90">
               {icon}
               {eyebrow}
             </p>
           )}
-          <h1 className="mt-3 text-fluid-4xl leading-fluid-tight sm:text-fluid-5xl lg:text-fluid-6xl text-[var(--foreground)]">
+          <h1 className="mt-3 text-fluid-4xl leading-fluid-tight sm:text-fluid-5xl lg:text-fluid-6xl text-white">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-2 text-fluid-lg leading-fluid-snug text-[var(--brand-muted-text)]">
+            <p className="mt-2 text-fluid-lg leading-fluid-snug text-white/90">
               {subtitle}
             </p>
           )}
-          <p className="mt-4 max-w-md text-fluid-base leading-fluid-relaxed text-[var(--brand-muted-text)]">
+          <p className="mt-4 max-w-md text-fluid-base leading-fluid-relaxed text-white/85">
             {intro}
           </p>
 
@@ -86,7 +86,7 @@ export function HeroSection({
               </Link>
               <Link
                 href={ctaSecondary.href}
-                className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-[var(--brand-button-radius)] border border-[var(--hairline)] bg-transparent px-5 py-2.5 text-fluid-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--brand-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-[var(--brand-button-radius)] border border-white/30 bg-transparent px-5 py-2.5 text-fluid-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 {ctaSecondary.label}
                 <ArrowRight size={16} aria-hidden="true" />

@@ -20,6 +20,16 @@ type Destination = {
   summary: string | null;
 };
 
+type CMSCDestination = {
+  slug: string;
+  name: string;
+  region: string | null;
+  featured_image_url: string | null;
+  overview: string | null;
+  summary: string | null;
+  cms_summary?: string | null;
+};
+
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -39,8 +49,8 @@ export default async function DestinationsPage() {
   const introSection = getPageSection(pageSections, "destination_intro");
 
   // Use CMS data if available, otherwise fall back to hardcoded content
-  const displayedDestinations = destinations.length
-    ? destinations.map((d: any) => ({
+  const displayedDestinations: Destination[] = destinations.length
+    ? destinations.map((d: CMSCDestination) => ({
         slug: d.slug,
         name: d.name,
         region: d.region,
@@ -95,31 +105,31 @@ export default async function DestinationsPage() {
 
       {/* Destination grid — separate row below the intro */}
       <Section className="pt-0">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {displayedDestinations.map((destination: any) => (
+        <div className="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          {displayedDestinations.map((destination) => (
             <Link
               key={destination.slug}
               href={`/destinations/${destination.slug}`}
               title="View destination details"
-              className="group overflow-hidden rounded-[var(--brand-radius)] border border-black/10 bg-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+              className="group overflow-hidden rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white transition-shadow hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
             >
               <div
-                className="img-h-md bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
+                className="img-h-md bg-cover bg-center"
                 style={{ backgroundImage: `url(${destination.featured_image_url || ""})` }}
                 aria-hidden="true"
               />
               <div className="p-5 sm:p-6">
-                <p className="flex items-center gap-2 text-fluid-xs font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+                <p className="flex items-center gap-2 text-fluid-xs font-medium text-[var(--brand-secondary)]">
                   <Map size={15} aria-hidden="true" />
                   {destination.region}
                 </p>
-                <h2 className="mt-3 text-fluid-xl font-black text-[var(--foreground)]">
+                <h2 className="mt-3 text-fluid-xl leading-fluid-tight text-[var(--foreground)]">
                   {destination.name}
                 </h2>
                 <p className="mt-3 text-fluid-sm leading-7 text-[var(--brand-muted-text)]">
                   {destination.summary || destination.overview}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-2 text-fluid-sm font-black text-[var(--brand-primary)]">
+                <span className="mt-5 inline-flex items-center gap-2 text-fluid-sm font-medium text-[var(--brand-primary)]">
                   View destination
                   <ArrowRight size={16} aria-hidden="true" />
                 </span>

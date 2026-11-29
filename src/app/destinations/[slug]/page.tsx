@@ -32,6 +32,29 @@ type Safari = {
   image: string;
 };
 
+type CMSCSafari = {
+  slug: string;
+  title: string;
+  duration?: string;
+  summary?: string;
+  price_from?: number;
+  comfort_levels?: string[];
+  featured_image_url?: string;
+};
+
+type TopExperience = string | {
+  name?: string;
+  title?: string;
+  slug?: string;
+  description?: string;
+};
+
+type KeyHighlight = {
+  title?: string;
+  description?: string;
+  image_url?: string;
+};
+
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
@@ -78,7 +101,7 @@ export default async function DestinationDetailPage({ params }: Props) {
     ? cmsSafaris
     : await getPublishedSafaris();
 
-  const displaySafaris = allSafaris.map((s: any) => ({
+  const displaySafaris = allSafaris.map((s: CMSCSafari) => ({
     slug: s.slug,
     title: s.title,
     duration: s.duration || "",
@@ -144,8 +167,8 @@ export default async function DestinationDetailPage({ params }: Props) {
       />
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px]">
-          <article className="space-y-10">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px]">
+          <article className="space-y-8 lg:space-y-10">
             {/* Destination Overview */}
             <div>
               <h2 className="text-fluid-3xl font-black text-[var(--foreground)]">
@@ -159,10 +182,10 @@ export default async function DestinationDetailPage({ params }: Props) {
             {/* Activity Cards (Why Go) */}
             {whyGo.length > 0 && (
               <div>
-                <h2 className="text-fluid-2xl font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-2xl leading-fluid-tight text-[var(--foreground)]">
                   Why go here
                 </h2>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {whyGo.map((item: string, whyIndex: number) => {
                     const WhyIcon = whyGoIcons[whyIndex % whyGoIcons.length];
                     return (
@@ -186,10 +209,10 @@ export default async function DestinationDetailPage({ params }: Props) {
             {/* How to Get There Cards */}
             {howToGetThere.length > 0 && (
               <div>
-                <h2 className="text-fluid-2xl font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-2xl leading-fluid-tight text-[var(--foreground)]">
                   How to get there
                 </h2>
-                <div className="mt-5 grid gap-4 md:grid-cols-2">
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
                   {howToGetThere.map((item: string, index: number) => (
                     <div
                       key={index}
@@ -214,10 +237,10 @@ export default async function DestinationDetailPage({ params }: Props) {
             {/* Wildlife Spotting */}
             {wildlife.length > 0 && (
               <div>
-                <h2 className="text-fluid-2xl font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-2xl leading-fluid-tight text-[var(--foreground)]">
                   Wildlife spotting
                 </h2>
-                <div className="mt-5 grid gap-3">
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   {wildlife.map((item: string, index: number) => (
                     <div
                       key={index}
@@ -236,11 +259,11 @@ export default async function DestinationDetailPage({ params }: Props) {
             {/* Top Experiences */}
             {topExperiences.length > 0 && (
               <div>
-                <h2 className="text-fluid-2xl font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-2xl leading-fluid-tight text-[var(--foreground)]">
                   Top experiences
                 </h2>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {topExperiences.map((item: any, index: number) => {
+                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {topExperiences.map((item: TopExperience, index: number) => {
                     const experienceName =
                       typeof item === "string" ? item : item.name || item.title || "";
                     const experienceSlug =
@@ -272,7 +295,7 @@ export default async function DestinationDetailPage({ params }: Props) {
             )}
 
             {/* Best Time and Recommended Stay */}
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-1 lg:grid-cols-2">
               <div className="rounded-[var(--brand-radius)] border border-black/10 bg-white p-6">
                 <p className="flex items-center gap-2 text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
                   <CalendarCheck size={17} aria-hidden="true" />
@@ -296,11 +319,11 @@ export default async function DestinationDetailPage({ params }: Props) {
             {/* Key Highlights with Images */}
             {keyHighlights.length > 0 && (
               <div>
-                <h2 className="text-fluid-3xl font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                   Key highlights
                 </h2>
-                <div className="mt-6 grid gap-6 md:grid-cols-2">
-                  {keyHighlights.map((highlight: any, index: number) => (
+                <div className="mt-5 grid gap-6 sm:grid-cols-1 lg:grid-cols-2">
+                  {keyHighlights.map((highlight: KeyHighlight, index: number) => (
                     <DestinationHighlight
                       key={index}
                       highlight={{
@@ -317,10 +340,10 @@ export default async function DestinationDetailPage({ params }: Props) {
             {/* Related Safari Carousel */}
             {displaySafaris.length > 0 && (
               <div>
-                <h2 className="text-fluid-3xl font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                   Related {destination.name || "Uganda"} safaris
                 </h2>
-                <div className="mt-6">
+                <div className="mt-5">
                   <Carousel mobileCount={1} tabletCount={2} desktopCount={2}>
                     {displaySafaris.map((safari: Safari) => (
                       <SafariCard
@@ -344,13 +367,13 @@ export default async function DestinationDetailPage({ params }: Props) {
               <Link
                 href="/request-quote"
                 title="Request a custom safari quote for this destination"
-                className="mt-5 btn-h-responsive inline-flex rounded-full bg-[var(--brand-accent)] px-5 py-3 text-fluid-sm font-black text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="mt-5 btn-h-responsive inline-flex rounded-[var(--brand-button-radius)] bg-[var(--brand-accent)] px-5 py-3 text-fluid-sm font-medium text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 Match me with a route
               </Link>
             </div>
           </article>
-          <QuoteForm sourcePage={destination.slug} defaultService="custom safari" />
+          <QuoteForm sourcePage={destination.slug} defaultService="custom safari" className="sticky top-24 lg:top-28 xl:top-32" />
         </div>
       </Section>
     </>
