@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  /* Warm neutral ramp — paper/earth tint from Uganda's red soil and field notes */
-  --background: #faf8f3;
-  --foreground: #1a1612;
-  --brand-primary: #1b6b4d;       /* deep forest green — primary actions */
-  --brand-secondary: #3d8b6a;     /* muted green — secondary elements */
-  --brand-accent: #e8a838;        /* jackfruit gold — accent only, never surface */
+  /* Original Jackfruit Safaris brand colors */
+  --background: #fbfaf5;
+  --foreground: #10251b;
+  --brand-primary: #207458;
+  --brand-secondary: #2f8f6c;
+  --brand-accent: #f5bf2f;
   --brand-surface: #ffffff;
-  --brand-muted-text: #6b6358;    /* warm grey for meta/captions */
-  --footer-background: #163d2e;
-  --footer-text: #f5efe9;
-  --footer-muted-text: #b8b0a3;
+  --brand-muted-text: #536154;
+  --footer-background: #277e64;
+  --footer-text: #ffffff;
+  --footer-muted-text: #ffffff;
   --font-heading: var(--font-geist-sans);
   --font-body: var(--font-geist-sans);
   --base-font-size: 16px;
-  --heading-weight: 500;          /* hierarchy from size/color, not weight */
+  --heading-weight: 500;
   --body-weight: 400;
   --body-line-height: 1.65;
   --body-letter-spacing: normal;
-  --brand-radius: 12px;           /* cards */
-  --brand-button-radius: 10px;    /* buttons/inputs — not pills */
+  --brand-radius: 12px;
+  --brand-button-radius: 10px;
   --section-spacing: 5rem;
   --card-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.06);
-  --hairline: rgba(26,22,18,0.08);
+  --hairline: rgba(16,37,27,0.08);
   --gold-rule: var(--brand-accent);
 }
 

@@ -235,6 +235,7 @@ export default async function Home() {
 
       {/* Featured Safaris Section */}
       <Section
+        className="bg-[#eef3eb]"
         eyebrow={getStringValue(featuredSafarisSection, "subtitle", "Featured safaris")}
         title={getStringValue(featuredSafarisSection, "title", "Start with a proven Uganda route")}
         intro={<CmsRichText html={getSectionText(featuredSafarisSection, "intro", "Choose a ready itinerary or ask Jackfruit Safaris to adjust the route, dates, accommodation tier, and pace around your group.")} />}
@@ -284,6 +285,7 @@ export default async function Home() {
 
       {/* Quick Navigation Links */}
       <Section
+        className="bg-[#f8faf8]"
         eyebrow={getStringValue(quickNavSection, "subtitle", "Plan with confidence")}
         title={getStringValue(quickNavSection, "title", "Quick links")}
         intro={<CmsRichText html={getSectionText(quickNavSection, "intro", "Jump to the pieces you need fast — our most trusted routes, real traveler questions, and direct ways to reach us.")} />}

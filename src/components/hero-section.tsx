@@ -51,42 +51,42 @@ export function HeroSection({
       {/* No gradient overlay — image breathes. A subtle vignette only at bottom for text readability. */}
       {hasImage && (
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/60 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/50 via-transparent to-transparent"
           aria-hidden="true"
         />
       )}
-      <div className="relative container-responsive flex min-h-[inherit] items-center py-12 sm:py-16 lg:py-20">
-        <div className="max-w-2xl lg:max-w-xl">
+      <div className="relative container-responsive flex min-h-[inherit] items-center py-10 sm:py-14 lg:py-18">
+        <div className="max-w-lg lg:max-w-md">
           {eyebrow && (
             <p className="gold-rule text-fluid-sm font-medium text-[var(--brand-secondary)]">
               {icon}
               {eyebrow}
             </p>
           )}
-          <h1 className="mt-4 text-fluid-5xl leading-fluid-tight sm:text-fluid-6xl lg:text-fluid-7xl text-[var(--foreground)]">
+          <h1 className="mt-3 text-fluid-4xl leading-fluid-tight sm:text-fluid-5xl lg:text-fluid-6xl text-[var(--foreground)]">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-3 text-fluid-xl leading-fluid-snug text-[var(--brand-muted-text)]">
+            <p className="mt-2 text-fluid-lg leading-fluid-snug text-[var(--brand-muted-text)]">
               {subtitle}
             </p>
           )}
-          <p className="mt-5 max-w-xl text-fluid-lg leading-fluid-relaxed text-[var(--brand-muted-text)]">
+          <p className="mt-4 max-w-md text-fluid-base leading-fluid-relaxed text-[var(--brand-muted-text)]">
             {intro}
           </p>
 
           {/* Dual CTAs — primary on accent, secondary as quiet outline */}
           {ctaPrimary && ctaSecondary && (
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
                 href={ctaPrimary.href}
-                className="btn-h-responsive inline-flex items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-accent)] px-6 py-3 text-fluid-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[#d4952e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="btn-h-responsive inline-flex items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-accent)] px-5 py-2.5 text-fluid-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[#d4952e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 {ctaPrimary.label}
               </Link>
               <Link
                 href={ctaSecondary.href}
-                className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-[var(--brand-button-radius)] border border-[var(--hairline)] bg-transparent px-6 py-3 text-fluid-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--brand-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-[var(--brand-button-radius)] border border-[var(--hairline)] bg-transparent px-5 py-2.5 text-fluid-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--brand-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 {ctaSecondary.label}
                 <ArrowRight size={16} aria-hidden="true" />

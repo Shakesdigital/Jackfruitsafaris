@@ -250,6 +250,7 @@ export default async function AboutPage() {
 
       {/* What makes Jackfruit Safaris unique */}
       <Section
+        className="bg-[#eef3eb]"
         eyebrow={
           whatMakesUniqueSection?.subtitle ||
           "What makes Jackfruit Safaris unique"
@@ -365,6 +366,7 @@ export default async function AboutPage() {
 
       {/* Planning the safari with Jackfruit */}
       <Section
+        className="bg-[#eef3eb]"
         eyebrow={planningSection?.subtitle || "Three simple steps"}
         title={planningSection?.title || "Planning the safari with Jackfruit"}
         intro={<CmsRichText html={planningIntro} />}
