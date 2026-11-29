@@ -52,6 +52,18 @@ type SafariCardData = {
   image: string;
 };
 
+type CMSSafari = {
+  slug: string;
+  title: string;
+  duration?: string;
+  summary?: string;
+  price_from?: number;
+  comfort_levels?: string[];
+  comfort?: string;
+  featured_image_url?: string;
+  image?: string;
+};
+
 type ExperienceCardData = {
   slug: string;
   title: string;
@@ -111,12 +123,27 @@ export default async function Home() {
   const quickNavSection = getPageSection(pageSections, "quick_nav");
 
   // Use hardcoded data as fallbacks when CMS returns empty
-  const safaris = cmsSafaris.length ? cmsSafaris : hardcodedSafaris.map(s => ({
-    slug: s.slug, title: s.title, duration: s.duration, summary: s.summary,
-    price_from: s.price ? parseInt(s.price.match(/\d+/)?.[0] || "0") : null,
-    comfort_levels: [s.comfort],
-    featured_image_url: s.image,
-  }));
+  const safaris: SafariCardData[] = cmsSafaris.length
+    ? cmsSafaris.map((s: CMSSafari) => ({
+        slug: s.slug,
+        title: s.title,
+        duration: s.duration || "",
+        summary: s.summary || "",
+        price: s.price_from
+          ? `from USD ${s.price_from.toLocaleString()} per person`
+          : "quoted",
+        comfort: (s.comfort_levels || []).join(", ") || s.comfort || "Budget to luxury",
+        image: s.featured_image_url || s.image || "",
+      }))
+    : hardcodedSafaris.map((s) => ({
+        slug: s.slug,
+        title: s.title,
+        duration: s.duration,
+        summary: s.summary,
+        price: s.price,
+        comfort: s.comfort,
+        image: s.image,
+      }));
 
   const experiences = cmsExperiences.length ? cmsExperiences : hardcodedExperiences.map(e => ({
     slug: e.slug, title: e.title, icon: e.icon, image: e.image, summary: e.summary,

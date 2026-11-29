@@ -338,9 +338,14 @@ export default async function AboutPage() {
             </>
           ) : (
             <article className="max-w-sm w-full rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6 text-center">
-              <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
-                <Users size={40} />
-              </div>
+              <img
+                src="/images/Elvis profile image.jpg"
+                alt="Elvis Omeri"
+                className="mx-auto mb-4 h-28 w-28 rounded-full object-cover ring-2 ring-[var(--hairline)]"
+                loading="eager"
+                decoding="async"
+                sizes="112px"
+              />
               <h3 className="text-fluid-xl font-medium text-[var(--foreground)]">
                 Elvis Omeri
               </h3>

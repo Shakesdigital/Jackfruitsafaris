@@ -93,7 +93,7 @@ export function HeroSection({
               </Link>
               <Link
                 href={ctaSecondary.href}
-                className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-[var(--brand-button-radius)] border border-white/30 bg-transparent px-5 py-2.5 text-fluid-sm font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-[var(--brand-button-radius)] border-2 border-white/50 bg-transparent px-5 py-2.5 text-fluid-sm font-medium text-white transition-colors hover:bg-white/10 hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 {ctaSecondary.label}
                 <ArrowRight size={16} aria-hidden="true" />
