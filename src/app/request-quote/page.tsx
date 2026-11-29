@@ -76,9 +76,9 @@ export default async function RequestQuotePage() {
             {infoCards.map((item) => {
               const Icon = iconMap[item.icon as keyof typeof iconMap] || Clock;
               return (
-                <article key={item.title} className="rounded-[var(--brand-radius)] border border-black/10 bg-white p-5 sm:p-6">
-                  <Icon className="text-[var(--brand-secondary)]" size={24} aria-hidden="true" />
-                  <h2 className="mt-4 text-fluid-xl font-black text-[var(--foreground)]">
+                <article key={item.title} className="rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5 sm:p-6">
+                  <Icon className="text-[var(--brand-secondary)]" size={22} aria-hidden="true" />
+                  <h2 className="mt-4 text-fluid-xl leading-fluid-tight text-[var(--foreground)]">
                     {item.title}
                   </h2>
                   <p className="mt-3 text-fluid-sm leading-7 text-[var(--brand-muted-text)]">

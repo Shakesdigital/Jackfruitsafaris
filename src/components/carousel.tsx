@@ -112,20 +112,30 @@ export function Carousel({ children, mobileCount = 1, tabletCount, desktopCount,
     }
   }
 
-  const canScrollLeft = () => {
-    if (isLooping) return true;
-    const container = containerRef.current;
-    return container ? container.scrollLeft > 10 : false;
-  };
-
-  const canScrollRight = () => {
-    if (isLooping) return true;
-    const container = containerRef.current;
-    if (!container) return false;
-    return container.scrollLeft + container.offsetWidth < container.scrollWidth - 10;
-  };
-
   const showNav = isLooping ? itemCount > 1 : itemCount > visibleCount;
+
+  const [scrollState, setScrollState] = useState({ canLeft: false, canRight: false });
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    const update = () => {
+      if (isLooping) {
+        setScrollState({ canLeft: true, canRight: true });
+      } else {
+        setScrollState({
+          canLeft: container.scrollLeft > 10,
+          canRight: container.scrollLeft + container.offsetWidth < container.scrollWidth - 10,
+        });
+      }
+    };
+    container.addEventListener("scroll", update);
+    update();
+    return () => container.removeEventListener("scroll", update);
+  }, [isLooping, itemCount, visibleCount]);
+
+  const canScrollLeft = scrollState.canLeft;
+  const canScrollRight = scrollState.canRight;
 
   if (itemCount <= 0) return null;
 
@@ -136,7 +146,7 @@ export function Carousel({ children, mobileCount = 1, tabletCount, desktopCount,
     <div className="relative">
       <div
         ref={containerRef}
-        className="carousel-container relative flex gap-3 overflow-x-auto scroll-p-4 scroll-smooth [-webkit-scrollbar:_] sm:gap-4"
+        className="carousel-container relative flex gap-4 overflow-x-auto scroll-p-4 scroll-smooth [-webkit-scrollbar:_] sm:gap-6"
       >
         {renderSlides(renderedChildren)}
       </div>
@@ -145,19 +155,19 @@ export function Carousel({ children, mobileCount = 1, tabletCount, desktopCount,
         <>
           <button
             onClick={() => scrollByCards(-1)}
-            disabled={!canScrollLeft()}
+            disabled={!canScrollLeft}
             aria-label="Previous"
-            className="absolute left-2 top-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-[var(--foreground)] shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-white hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 sm:-translate-x-0 flex h-12 w-12 items-center justify-center rounded-[var(--brand-button-radius)] bg-white border border-[var(--hairline)] text-[var(--foreground)] shadow-sm transition-colors hover:bg-[var(--brand-surface)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
           >
-            <ChevronLeft size={24} className="text-[var(--brand-accent)]" aria-hidden="true" />
+            <ChevronLeft size={20} className="text-[var(--brand-muted-text)]" aria-hidden="true" />
           </button>
           <button
             onClick={() => scrollByCards(1)}
-            disabled={!canScrollRight()}
+            disabled={!canScrollRight}
             aria-label="Next"
-            className="absolute right-2 top-1/2 -translate-y-1/2 flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-[var(--foreground)] shadow-lg backdrop-blur-sm transition-all hover:scale-105 hover:bg-white hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 sm:translate-x-0 flex h-12 w-12 items-center justify-center rounded-[var(--brand-button-radius)] bg-white border border-[var(--hairline)] text-[var(--foreground)] shadow-sm transition-colors hover:bg-[var(--brand-surface)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
           >
-            <ChevronRight size={24} className="text-[var(--brand-accent)]" aria-hidden="true" />
+            <ChevronRight size={20} className="text-[var(--brand-muted-text)]" aria-hidden="true" />
           </button>
         </>
       )}

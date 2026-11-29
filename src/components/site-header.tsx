@@ -43,7 +43,8 @@ function HeaderInner({
 
   // Close on route change
   useEffect(() => {
-    setMenuOpen(false);
+    const id = setTimeout(() => setMenuOpen(false), 0);
+    return () => clearTimeout(id);
   }, [pathname]);
 
   // Close on Escape
@@ -62,7 +63,7 @@ function HeaderInner({
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-[50] border-b border-black/10 bg-white/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-[50] border-b border-[var(--hairline)] bg-white/95 backdrop-blur-xl">
       <div className="container-responsive flex h-14 items-center justify-between sm:h-16">
         {/* Logo / Brand */}
         <Link
@@ -80,30 +81,30 @@ function HeaderInner({
             decoding="async"
           />
           <span className="leading-tight hidden sm:block">
-            <span className="block text-fluid-sm font-black uppercase tracking-[0.18en] text-[var(--foreground)]">
+            <span className="block text-fluid-sm font-medium text-[var(--foreground)]">
               {settings?.business_name || "Jackfruit"}
             </span>
-            <span className="block text-fluid-xs font-semibold text-[var(--brand-muted-text)]">
+            <span className="block text-fluid-xs font-medium text-[var(--brand-muted-text)]">
               Safaris
             </span>
           </span>
-          <span className="block sm:hidden text-fluid-xs font-semibold text-[var(--brand-muted-text)]">
+          <span className="block sm:hidden text-fluid-xs font-medium text-[var(--brand-muted-text)]">
             {businessName}
           </span>
         </Link>
 
         {/* Desktop navigation */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-2 lg:flex" aria-label="Main navigation">
           {navigation.map((item) => {
             const isActive = pathname === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3 py-2 text-fluid-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] xl:px-4 ${
+                className={`rounded-[var(--brand-button-radius)] px-4 py-2 text-fluid-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] ${
                   isActive
-                    ? "bg-[var(--brand-accent)] text-white"
-                    : "text-[var(--foreground)] transition hover:bg-[#eef3eb]"
+                    ? "bg-[var(--brand-accent)] text-[var(--foreground)]"
+                    : "text-[var(--foreground)] transition-colors hover:bg-[var(--brand-surface)]"
                 }`}
               >
                 {item.label}
@@ -116,18 +117,18 @@ function HeaderInner({
         <div className="hidden items-center gap-2 lg:flex">
           <Link
             href="/request-quote"
-            className="btn-h-responsive rounded-full bg-[var(--brand-primary)] px-5 py-2 text-fluid-sm font-black text-white shadow-sm transition hover:bg-[#165342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+            className="btn-h-responsive rounded-[var(--brand-button-radius)] bg-[var(--brand-primary)] px-5 py-2 text-fluid-sm font-medium text-white transition-colors hover:bg-[#165342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
           >
             Request Quote
           </Link>
         </div>
 
-        {/* Mobile menu toggle â€” clean hamburger/X icon */}
+        {/* Mobile menu toggle */}
         <button
           type="button"
           onClick={() => setMenuOpen(true)}
           aria-label="Open menu"
-          className="flex size-12 items-center justify-center rounded-full border border-black/10 text-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] lg:hidden"
+          className="flex size-12 items-center justify-center rounded-[var(--brand-button-radius)] border border-[var(--hairline)] text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] lg:hidden"
         >
           <Menu size={24} aria-hidden={!menuOpen} />
         </button>
@@ -154,7 +155,7 @@ function HeaderInner({
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Close menu"
-                className="flex size-10 items-center justify-center rounded-full border border-black/10 text-[var(--foreground)] hover:bg-[#eef3eb] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="flex size-10 items-center justify-center rounded-[var(--brand-button-radius)] border border-[var(--hairline)] text-[var(--foreground)] hover:bg-[var(--brand-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 <X size={20} />
               </button>
@@ -169,10 +170,10 @@ function HeaderInner({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`block rounded-xl px-4 py-3 text-left text-fluid-base font-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] ${
+                    className={`block rounded-[var(--brand-radius)] px-4 py-3 text-left text-fluid-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] ${
                       isActive
-                        ? "bg-[var(--brand-accent)] text-white"
-                        : "text-[var(--foreground)] hover:bg-[#eef3eb]"
+                        ? "bg-[var(--brand-accent)] text-[var(--foreground)]"
+                        : "text-[var(--foreground)] hover:bg-[var(--brand-surface)]"
                     }`}
                   >
                     {item.label}
@@ -181,11 +182,11 @@ function HeaderInner({
               })}
             </nav>
 
-            {/* Request a Quote â€” separate accent block */}
+            {/* Request a Quote */}
             <Link
               href="/request-quote"
               onClick={() => setMenuOpen(false)}
-              className="mt-4 block rounded-xl bg-[var(--brand-primary)] px-4 py-3 text-center text-fluid-base font-black text-white hover:bg-[#165342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+              className="mt-4 block rounded-[var(--brand-radius)] bg-[var(--brand-primary)] px-4 py-3 text-center text-fluid-base font-medium text-white hover:bg-[#165342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
             >
               Request a Quote
             </Link>

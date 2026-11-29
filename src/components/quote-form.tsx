@@ -10,9 +10,9 @@ type QuoteFormProps = {
 };
 
 const fieldLabel =
-  "flex flex-col gap-1.5 text-xs font-semibold text-[var(--foreground)]";
+  "flex flex-col gap-1.5 text-fluid-xs font-medium text-[var(--foreground)]";
 const fieldInput =
-  "h-11 w-full rounded-lg border border-black/15 bg-white px-3 text-sm font-normal outline-none transition placeholder:text-black/35 focus:border-[var(--brand-secondary)] focus:ring-2 focus:ring-[var(--brand-secondary)]/20";
+  "h-11 w-full rounded-[var(--brand-button-radius)] border border-[var(--hairline)] bg-white px-3 text-fluid-sm font-normal outline-none transition-colors placeholder:text-[var(--brand-muted-text)] focus:border-[var(--brand-secondary)] focus:ring-2 focus:ring-[var(--brand-secondary)]/20";
 
 export function QuoteForm({
   sourcePage = "website",
@@ -23,12 +23,12 @@ export function QuoteForm({
   return (
     <form
       action={createInquiry}
-      className={`grid content-start self-start gap-4 rounded-[var(--brand-radius)] border border-black/10 bg-white p-5 shadow-sm sm:p-6 ${className}`}
+      className={`grid content-start self-start gap-4 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6 ${className}`}
     >
       <input type="hidden" name="source_page" value={sourcePage} />
       <div>
-        <h2 className="text-lg font-extrabold text-[var(--foreground)]">Plan your trip</h2>
-        <p className="mt-1.5 text-sm leading-6 text-[var(--brand-muted-text)]">
+        <h2 className="text-fluid-lg font-medium text-[var(--foreground)]">Plan your trip</h2>
+        <p className="mt-2 text-fluid-sm leading-6 text-[var(--brand-muted-text)]">
           Share the basics and Jackfruit Safaris will recommend a route, permit
           timing, lodge level, and quote.
         </p>
@@ -117,16 +117,16 @@ export function QuoteForm({
           required
           name="message"
           rows={compact ? 4 : 5}
-          className="w-full min-h-[88px] resize-y rounded-lg border border-black/15 bg-white px-3 py-2.5 text-sm font-normal outline-none transition placeholder:text-black/35 focus:border-[var(--brand-secondary)] focus:ring-2 focus:ring-[var(--brand-secondary)]/20"
+          className="w-full min-h-[88px] resize-y rounded-[var(--brand-button-radius)] border border-[var(--hairline)] bg-white px-3 py-2.5 text-fluid-sm font-normal outline-none transition-colors placeholder:text-[var(--brand-muted-text)] focus:border-[var(--brand-secondary)] focus:ring-2 focus:ring-[var(--brand-secondary)]/20"
         />
       </label>
       <button
         type="submit"
-        className="h-11 rounded-lg bg-[var(--brand-primary)] px-5 text-sm font-semibold text-white transition hover:bg-[#165342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+        className="btn-h-responsive inline-flex items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-primary)] px-6 text-fluid-sm font-medium text-white transition-colors hover:bg-[#165342] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
       >
         Submit safari inquiry
       </button>
-      <p className="text-xs leading-5 text-[#6d786e]">
+      <p className="text-fluid-xs leading-5 text-[var(--brand-muted-text)]">
         After you submit, the team checks route logic, permit or lodge needs,
         and sends the next best planning step.
       </p>

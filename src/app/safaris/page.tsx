@@ -29,6 +29,17 @@ type Safari = {
   image: string;
 };
 
+type CMSSafari = {
+  slug: string;
+  title: string;
+  duration?: string;
+  summary?: string;
+  price_from?: number;
+  comfort_levels?: string[];
+  featured_image_url?: string;
+  image?: string;
+};
+
 export const dynamic = "force-dynamic";
 
 export default async function SafarisPage() {
@@ -54,7 +65,7 @@ export default async function SafarisPage() {
   let safaris: Safari[];
 
   if (cmsSafaris && cmsSafaris.length > 0) {
-    safaris = cmsSafaris.map((s: any) => {
+    safaris = cmsSafaris.map((s: CMSSafari) => {
       // Find matching hardcoded safari for fallback values
       const hardcoded = hardcodedSafaris.find(hs => hs.slug === s.slug);
       return {
@@ -139,7 +150,7 @@ export default async function SafarisPage() {
               {filters.map((filter) => (
                 <span
                   key={filter}
-                  className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1.5 text-fluid-xs font-bold text-[var(--foreground)] sm:px-4 sm:py-2 sm:text-fluid-sm"
+                  className="inline-flex items-center gap-2 rounded-[var(--brand-button-radius)] border border-[var(--hairline)] bg-white px-3 py-1.5 text-fluid-xs font-medium text-[var(--foreground)] sm:px-4 sm:py-2 sm:text-fluid-sm"
                 >
                   <Filter size={15} aria-hidden="true" />
                   {filter}
@@ -155,12 +166,12 @@ export default async function SafarisPage() {
             ) : null}
           </div>
           <aside className="space-y-4">
-            <div className="rounded-[var(--brand-radius)] bg-[#eef7f0] p-5 sm:p-6">
-              <p className="flex items-center gap-2 text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+            <div className="rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5 sm:p-6">
+              <p className="gold-rule flex items-center gap-2 text-fluid-sm font-medium text-[var(--brand-secondary)]">
                 <SlidersHorizontal size={17} aria-hidden="true" />
                 {customPlanningSection?.subtitle || "Custom planning"}
               </p>
-              <h2 className="mt-3 text-fluid-2xl font-black text-[var(--foreground)]">
+              <h2 className="mt-3 text-fluid-2xl leading-fluid-tight text-[var(--foreground)]">
                 {customPlanningSection?.title || "Need a different route?"}
               </h2>
               <CmsRichText
@@ -169,7 +180,7 @@ export default async function SafarisPage() {
               />
               <Link
                 href={getSectionLink(customPlanningSection, "button_href", "/safaris/custom-uganda-safari")}
-                className="mt-5 btn-h-responsive inline-flex rounded-full bg-[var(--brand-primary)] px-5 py-3 text-fluid-sm font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="mt-5 btn-h-responsive inline-flex rounded-[var(--brand-button-radius)] bg-[var(--brand-primary)] px-5 py-3 text-fluid-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 {getSectionText(customPlanningSection, "button_label", "Build a custom safari")}
               </Link>

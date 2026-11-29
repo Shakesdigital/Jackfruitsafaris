@@ -31,12 +31,12 @@ export function Section({
               {hasIntroHeader && (
                 <div className="mb-6 max-w-3xl">
                   {eyebrow && (
-                    <p className="text-fluid-sm font-black uppercase tracking-[0.22em] text-[var(--brand-secondary)]">
+                    <p className="gold-rule text-fluid-sm font-medium text-[var(--brand-secondary)]">
                       {eyebrow}
                     </p>
                   )}
                   {title && (
-                    <h2 className="mt-3 text-fluid-3xl font-black leading-fluid-tight text-[var(--foreground)]">
+                    <h2 className="mt-3 text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                       {title}
                     </h2>
                   )}
@@ -50,7 +50,7 @@ export function Section({
             <img
               src={introImage}
               alt=""
-              className="aspect-[3/4] w-full max-w-sm rounded-[var(--brand-radius)] object-cover object-top shadow-lg"
+              className="aspect-[3/4] w-full max-w-sm rounded-[var(--brand-radius)] object-cover object-top"
               loading="lazy"
               decoding="async"
               sizes="(max-width: 1024px) 100vw, 30vw"
@@ -62,12 +62,12 @@ export function Section({
             {hasIntroHeader && (
               <div className="mb-10 max-w-3xl">
                 {eyebrow && (
-                  <p className="text-fluid-sm font-black uppercase tracking-[0.22em] text-[var(--brand-secondary)]">
+                  <p className="gold-rule text-fluid-sm font-medium text-[var(--brand-secondary)]">
                     {eyebrow}
                   </p>
                 )}
                 {title && (
-                  <h2 className="mt-3 text-fluid-3xl font-black leading-fluid-tight text-[var(--foreground)]">
+                  <h2 className="mt-3 text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                     {title}
                   </h2>
                 )}

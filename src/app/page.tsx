@@ -42,6 +42,36 @@ import type { PublicSiteSettings } from "@/lib/site-settings";
 
 export const dynamic = "force-dynamic";
 
+type SafariCardData = {
+  slug: string;
+  title: string;
+  duration: string;
+  summary: string;
+  price: string;
+  comfort: string;
+  image: string;
+};
+
+type ExperienceCardData = {
+  slug: string;
+  title: string;
+  icon: string;
+  image: string;
+  featured_image_url?: string;
+  summary: string;
+  name?: string;
+};
+
+type Testimonial = {
+  guest_name?: string;
+  name?: string;
+  trip_type?: string;
+  trip?: string;
+  quote: string;
+  image_url?: string;
+  avatar_url?: string;
+};
+
 // Helper to safely extract string values from settings or section objects
 function getStringValue(
   source: Record<string, unknown> | null | undefined,
@@ -92,11 +122,21 @@ export default async function Home() {
     slug: e.slug, title: e.title, icon: e.icon, image: e.image, summary: e.summary,
   }));
 
-  const testimonials = (cmsTestimonials.length ? cmsTestimonials : hardcodedTestimonials).map((t: any) => ({
-    guest_name: t.guest_name || t.name,
-    trip_type: t.trip_type || t.trip,
-    quote: t.quote,
-    image_url: t.image_url || (t as any).avatar_url,
+  type Testimonial = {
+  guest_name?: string;
+  name?: string;
+  trip_type?: string;
+  trip?: string;
+  quote: string;
+  image_url?: string;
+  avatar_url?: string;
+};
+
+  const testimonials = (cmsTestimonials.length ? cmsTestimonials : hardcodedTestimonials).map((t: Testimonial) => ({
+    guest_name: t.guest_name || t.name || "",
+    trip_type: t.trip_type || t.trip || "",
+    quote: t.quote || "",
+    image_url: t.image_url || t.avatar_url || "",
   }));
 
   const fallbackFeatures = getSectionStringList(whyUgandaSection, "fallback_features", [
@@ -135,18 +175,18 @@ export default async function Home() {
       />
 
       {/* Trust Bar */}
-      <section className="border-y border-black/10 bg-white py-5 sm:py-6">
-        <div className="container-responsive grid gap-3 sm:grid-cols-2 md:grid-cols-4">
-          {trustItems.length ? trustItems.map((item: any) => (
+      <section className="border-y border-[var(--hairline)] bg-white py-8 sm:py-10">
+        <div className="container-responsive grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {trustItems.length ? trustItems.map((item: { id?: string; text: string }) => (
             <div key={item.id || item.text} className="flex items-start gap-3 text-fluid-sm">
               <ShieldCheck className="mt-0.5 text-[var(--brand-secondary)]" size={18} aria-hidden="true" />
-              <span className="font-bold leading-6 text-[var(--foreground)]">{item.text}</span>
+              <span className="font-medium leading-6 text-[var(--foreground)]">{item.text}</span>
             </div>
           )) : (
             fallbackTrustItems.map(item => (
               <div key={item} className="flex items-start gap-3 text-fluid-sm">
                 <ShieldCheck className="mt-0.5 text-[var(--brand-secondary)]" size={18} aria-hidden="true" />
-                <span className="font-bold leading-6 text-[var(--foreground)]">{item}</span>
+                <span className="font-medium leading-6 text-[var(--foreground)]">{item}</span>
               </div>
             ))
           )}
@@ -181,9 +221,9 @@ export default async function Home() {
                 </div>
               )}
               <div className="grid gap-4 sm:grid-cols-2">
-                {featuresList.map((item: any) => (
-                  <p key={item.id || item.text} className="flex items-center gap-3 font-bold">
-                    <BadgeCheck className="text-[var(--brand-accent)]" size={18} aria-hidden="true" />
+                {featuresList.map((item: { id?: string; text: string }) => (
+                  <p key={item.id || item.text} className="flex items-center gap-3 font-medium">
+                    <BadgeCheck className="text-[var(--brand-secondary)]" size={18} aria-hidden="true" />
                     {item.text}
                   </p>
                 ))}
@@ -195,22 +235,13 @@ export default async function Home() {
 
       {/* Featured Safaris Section */}
       <Section
-        className="bg-[#eef3eb]"
         eyebrow={getStringValue(featuredSafarisSection, "subtitle", "Featured safaris")}
         title={getStringValue(featuredSafarisSection, "title", "Start with a proven Uganda route")}
         intro={<CmsRichText html={getSectionText(featuredSafarisSection, "intro", "Choose a ready itinerary or ask Jackfruit Safaris to adjust the route, dates, accommodation tier, and pace around your group.")} />}
       >
         <Carousel loop desktopCount={3}>
-          {safaris.map((safari: any) => (
-            <SafariCard key={safari.slug} safari={{
-              slug: safari.slug,
-              title: safari.title,
-              duration: safari.duration || "",
-              summary: safari.summary || "",
-              price: safari.price_from ? `from USD ${safari.price_from.toLocaleString()} per person` : (safari.price || "quoted"),
-              comfort: (safari.comfort_levels || []).join(", ") || safari.comfort || "Budget to luxury",
-              image: safari.featured_image_url || safari.image || "",
-            }} />
+          {safaris.map((safari: SafariCardData) => (
+            <SafariCard key={safari.slug} safari={safari} />
           ))}
         </Carousel>
       </Section>
@@ -222,23 +253,23 @@ export default async function Home() {
         intro={<CmsRichText html={getSectionText(experiencesSection, "intro", "Jackfruit Safaris can combine wildlife, primates, Nile adventure, culture, and transport into a single smooth plan.")} />}
       >
         <Carousel mobileCount={1} tabletCount={2} desktopCount={3}>
-          {experiences.map((experience: any) => {
+          {experiences.map((experience: ExperienceCardData) => {
             const Icon = iconMap[experience.icon as keyof typeof iconMap];
             const IconComponent = Icon || BadgeCheck;
             return (
               <Link
                 key={experience.slug}
                 href={`/experiences/${experience.slug}`}
-                className="group overflow-hidden rounded-[var(--brand-radius)] border border-black/10 bg-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="group overflow-hidden rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white transition-shadow hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 <div
-                  className="img-h-md bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
+                  className="img-h-md bg-cover bg-center"
                   style={{ backgroundImage: `url(${experience.image || experience.featured_image_url})` }}
                   aria-hidden="true"
                 />
                 <div className="p-5 sm:p-6">
-                  <IconComponent className="text-[var(--brand-secondary)]" size={24} aria-hidden="true" />
-                  <h3 className="mt-3 text-fluid-xl font-black text-[var(--foreground)]">
+                  <IconComponent className="text-[var(--brand-secondary)]" size={22} aria-hidden="true" />
+                  <h3 className="mt-3 text-fluid-xl leading-fluid-tight text-[var(--foreground)]">
                     {experience.name || experience.title}
                   </h3>
                   <p className="mt-2 text-fluid-sm leading-6 text-[var(--brand-muted-text)]">
@@ -253,7 +284,6 @@ export default async function Home() {
 
       {/* Quick Navigation Links */}
       <Section
-        className="bg-[#f8faf8]"
         eyebrow={getStringValue(quickNavSection, "subtitle", "Plan with confidence")}
         title={getStringValue(quickNavSection, "title", "Quick links")}
         intro={<CmsRichText html={getSectionText(quickNavSection, "intro", "Jump to the pieces you need fast — our most trusted routes, real traveler questions, and direct ways to reach us.")} />}
@@ -261,13 +291,13 @@ export default async function Home() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Link
             href="/safaris"
-            className="group flex items-center gap-4 rounded-[var(--brand-radius)] border border-black/10 bg-white p-5 transition-shadow hover:shadow-lg"
+            className="group flex items-center gap-4 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5 transition-shadow hover:shadow-card"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
               <MapPin size={22} aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <p className="text-fluid-sm font-black text-[var(--foreground)] group-hover:text-[var(--brand-primary)]">
+              <p className="text-fluid-sm font-medium text-[var(--foreground)]">
                 Safari packages
               </p>
               <p className="text-fluid-xs text-[var(--brand-muted-text)]">
@@ -276,19 +306,19 @@ export default async function Home() {
             </div>
             <ArrowRight
               size={16}
-              className="text-[var(--brand-secondary)] transition-transform group-hover:translate-x-1"
+              className="text-[var(--brand-muted-text)]"
               aria-hidden="true"
             />
           </Link>
           <Link
             href="/destinations"
-            className="group flex items-center gap-4 rounded-[var(--brand-radius)] border border-black/10 bg-white p-5 transition-shadow hover:shadow-lg"
+            className="group flex items-center gap-4 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5 transition-shadow hover:shadow-card"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-primary)]/10 text-[var(--brand-primary)]">
               <BadgeCheck size={22} aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <p className="text-fluid-sm font-black text-[var(--foreground)] group-hover:text-[var(--brand-primary)]">
+              <p className="text-fluid-sm font-medium text-[var(--foreground)]">
                 Destinations
               </p>
               <p className="text-fluid-xs text-[var(--brand-muted-text)]">
@@ -297,19 +327,19 @@ export default async function Home() {
             </div>
             <ArrowRight
               size={16}
-              className="text-[var(--brand-primary)] transition-transform group-hover:translate-x-1"
+              className="text-[var(--brand-muted-text)]"
               aria-hidden="true"
             />
           </Link>
           <Link
             href="/experiences/gorilla-trekking"
-            className="group flex items-center gap-4 rounded-[var(--brand-radius)] border border-black/10 bg-white p-5 transition-shadow hover:shadow-lg"
+            className="group flex items-center gap-4 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5 transition-shadow hover:shadow-card"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-accent)]/10 text-[var(--brand-accent)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-accent)]/10 text-[var(--brand-accent)]">
               <BadgeCheck size={22} aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <p className="text-fluid-sm font-black text-[var(--foreground)] group-hover:text-[var(--brand-primary)]">
+              <p className="text-fluid-sm font-medium text-[var(--foreground)]">
                 Experiences
               </p>
               <p className="text-fluid-xs text-[var(--brand-muted-text)]">
@@ -318,19 +348,19 @@ export default async function Home() {
             </div>
             <ArrowRight
               size={16}
-              className="text-[var(--brand-accent)] transition-transform group-hover:translate-x-1"
+              className="text-[var(--brand-muted-text)]"
               aria-hidden="true"
             />
           </Link>
           <Link
             href="/request-quote"
-            className="group flex items-center gap-4 rounded-[var(--brand-radius)] border border-black/10 bg-white p-5 transition-shadow hover:shadow-lg"
+            className="group flex items-center gap-4 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5 transition-shadow hover:shadow-card"
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
               <MessageCircle size={22} aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <p className="text-fluid-sm font-black text-[var(--foreground)] group-hover:text-[var(--brand-primary)]">
+              <p className="text-fluid-sm font-medium text-[var(--foreground)]">
                 Request a quote
               </p>
               <p className="text-fluid-xs text-[var(--brand-muted-text)]">
@@ -339,7 +369,7 @@ export default async function Home() {
             </div>
             <ArrowRight
               size={16}
-              className="text-[var(--brand-secondary)] transition-transform group-hover:translate-x-1"
+              className="text-[var(--brand-muted-text)]"
               aria-hidden="true"
             />
           </Link>
@@ -348,14 +378,13 @@ export default async function Home() {
 
       {/* Reviews Section */}
       <Section
-        className="bg-white"
         eyebrow={getStringValue(reviewsSection, "subtitle", "Reviews and planning proof")}
         title={getStringValue(reviewsSection, "title", "Confidence before the first road mile")}
         intro={<CmsRichText html={getSectionText(reviewsSection, "intro", "The new inquiry flow puts trust, price guidance, route logic, and WhatsApp access close to every major booking decision.")} />}
       >
         <Carousel loop>
-          {testimonials.map((review: any, index: number) => (
-            <article key={review.guest_name || index} className="flex flex-col rounded-[var(--brand-radius)] border border-black/10 bg-[var(--background)] p-6">
+          {testimonials.map((review: Testimonial, index: number) => (
+            <article key={review.guest_name || index} className="flex flex-col rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6">
               <div className="flex items-start gap-3">
                 {review.image_url ? (
                   <img
@@ -369,19 +398,19 @@ export default async function Home() {
                 ) : (
                   <UserCircle size={40} className="text-[var(--brand-muted-text)]" />
                 )}
-                <p className="text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+                <p className="text-fluid-sm font-medium text-[var(--brand-secondary)]">
                   {review.trip_type}
                 </p>
               </div>
-              <p className="mt-4 text-fluid-lg font-normal leading-8 text-[var(--foreground)]">
-                "{truncateBrief(review.quote)}"
+              <p className="mt-4 text-fluid-lg leading-8 text-[var(--foreground)]">
+                &ldquo;{truncateBrief(review.quote)}&rdquo;
               </p>
-              <p className="mt-4 text-fluid-sm font-bold text-[var(--brand-muted-text)]">
+              <p className="mt-4 text-fluid-sm font-medium text-[var(--brand-muted-text)]">
                 {review.guest_name}
               </p>
               <Link
                 href="/reviews"
-                className="mt-auto inline-flex items-center gap-1 self-start text-fluid-sm font-bold text-[var(--brand-secondary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="mt-auto inline-flex items-center gap-1 self-start text-fluid-sm font-medium text-[var(--brand-secondary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 Read more
                 <ArrowRight size={16} aria-hidden="true" />
@@ -393,25 +422,25 @@ export default async function Home() {
 
       {/* CTA Section */}
       <Section>
-        <div className="grid gap-8 rounded-[var(--brand-radius)] bg-[var(--brand-accent)] p-6 sm:p-8 lg:p-10 lg:grid-cols-[1fr_0.6fr] lg:items-center">
+        <div className="grid gap-8 rounded-[var(--brand-radius)] bg-[var(--brand-primary)] p-6 sm:p-8 lg:p-10 lg:grid-cols-[1fr_0.6fr] lg:items-center">
           <div>
-            <p className="flex items-center gap-2 text-fluid-sm font-black uppercase tracking-[0.18em] text-[var(--brand-primary)]">
+            <p className="gold-rule flex items-center gap-2 text-fluid-sm font-medium text-[var(--brand-accent)]">
               <MapPin size={18} aria-hidden="true" />
               {getStringValue(quoteCtaSection, "subtitle", getStringValue(settings, "cta_eyebrow", "Ready to plan?"))}
             </p>
-            <h2 className="mt-4 text-fluid-3xl font-black leading-fluid-tight text-[var(--foreground)]">
+            <h2 className="mt-4 text-fluid-3xl leading-fluid-tight text-white">
               {getStringValue(quoteCtaSection, "title", getStringValue(settings, "cta_title", "Tell us your dates, group size, budget, and dream experiences."))}
             </h2>
             <CmsRichText
-              className="mt-4 max-w-2xl text-fluid-lg leading-fluid-relaxed text-[var(--foreground)]"
+              className="mt-4 max-w-2xl text-fluid-lg leading-fluid-relaxed text-white/90"
               html={getSectionText(quoteCtaSection, "intro", getStringValue(settings, "cta_intro", "Jackfruit Safaris will recommend the best route and quote, with clear inclusions, exclusions, and items that need live checking."))}
             />
           </div>
           <div className="grid gap-3">
-            <Link href={getSectionLink(quoteCtaSection, "primary_href", "/request-quote")} className="btn-h-responsive inline-flex items-center justify-center rounded-full bg-[var(--brand-primary)] px-6 text-fluid-sm font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]">
+            <Link href={getSectionLink(quoteCtaSection, "primary_href", "/request-quote")} className="btn-h-responsive inline-flex items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-accent)] px-6 text-fluid-sm font-medium text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]">
               {getSectionText(quoteCtaSection, "primary_label", getStringValue(settings, "cta_button", "Request a Custom Quote"))}
             </Link>
-            <a href={buildWhatsAppHref(settings)} className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 text-fluid-sm font-black text-[var(--brand-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]">
+            <a href={buildWhatsAppHref(settings)} className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-[var(--brand-button-radius)] border border-white/30 bg-transparent px-6 text-fluid-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] hover:bg-white/10">
               <MessageCircle size={18} aria-hidden="true" />
               {getSectionText(quoteCtaSection, "secondary_label", "WhatsApp Jackfruit")}
             </a>

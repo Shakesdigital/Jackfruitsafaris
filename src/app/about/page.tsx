@@ -202,9 +202,9 @@ export default async function AboutPage() {
             return (
               <article
                 key={key}
-                className="rounded-[var(--brand-radius)] border border-black/10 bg-white p-6"
+                className="rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6"
               >
-                <h2 className="text-fluid-lg font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-lg font-medium text-[var(--foreground)]">
                   {titles[key]}
                 </h2>
                 <CmsRichText
@@ -228,14 +228,14 @@ export default async function AboutPage() {
             return (
               <article
                 key={item.title}
-                className="rounded-[var(--brand-radius)] border border-black/10 bg-white p-6"
+                className="rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6"
               >
                 <IconComponent
                   className="text-[var(--brand-secondary)]"
-                  size={26}
+                  size={24}
                   aria-hidden="true"
                 />
-                <h2 className="mt-4 text-fluid-xl font-black text-[var(--foreground)]">
+                <h2 className="mt-4 text-fluid-xl leading-fluid-tight text-[var(--foreground)]">
                   {item.title}
                 </h2>
                 <CmsRichText
@@ -250,7 +250,6 @@ export default async function AboutPage() {
 
       {/* What makes Jackfruit Safaris unique */}
       <Section
-        className="bg-[#eef3eb]"
         eyebrow={
           whatMakesUniqueSection?.subtitle ||
           "What makes Jackfruit Safaris unique"
@@ -261,11 +260,11 @@ export default async function AboutPage() {
         }
         intro={<CmsRichText html={uniqueIntro} />}
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {uniqueItems.map((item) => (
             <p
               key={item}
-              className="flex items-start gap-3 rounded-[var(--brand-radius)] bg-white p-4 text-fluid-sm font-black text-[var(--foreground)]"
+              className="flex items-start gap-3 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-4 text-fluid-sm font-medium text-[var(--foreground)]"
             >
               <BadgeCheck
                 className="shrink-0 text-[var(--brand-secondary)]"
@@ -282,7 +281,7 @@ export default async function AboutPage() {
             "cta_href",
             "/request-quote",
           )}
-          className="mt-8 btn-h-responsive inline-flex rounded-full bg-[var(--brand-primary)] px-6 py-3 text-fluid-sm font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+          className="mt-8 btn-h-responsive inline-flex rounded-[var(--brand-button-radius)] bg-[var(--brand-primary)] px-6 py-3 text-fluid-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
         >
           {getSectionText(whatMakesUniqueSection, "cta_label", "Plan your safari")}
         </Link>
@@ -305,13 +304,13 @@ export default async function AboutPage() {
               {staffToDisplay.map((member) => (
                 <article
                   key={member.slug}
-                  className="max-w-sm w-full rounded-[var(--brand-radius)] border border-black/10 bg-white p-6 text-center shadow-sm"
+                  className="max-w-sm w-full rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6 text-center"
                 >
                   {member.photo_url ? (
                     <img
                       src={member.photo_url}
                       alt={member.name}
-                      className="mx-auto mb-4 h-28 w-28 rounded-full object-cover ring-2 ring-black/10"
+                      className="mx-auto mb-4 h-28 w-28 rounded-full object-cover ring-2 ring-[var(--hairline)]"
                       loading="eager"
                       decoding="async"
                       sizes="112px"
@@ -321,10 +320,10 @@ export default async function AboutPage() {
                       <Users size={40} />
                     </div>
                   )}
-                  <h3 className="text-fluid-xl font-black text-[var(--foreground)]">
+                  <h3 className="text-fluid-xl font-medium text-[var(--foreground)]">
                     {member.name}
                   </h3>
-                  <p className="mt-1 text-fluid-base font-bold text-[var(--brand-secondary)]">
+                  <p className="mt-1 text-fluid-base font-medium text-[var(--brand-secondary)]">
                     {member.position}
                   </p>
                   {member.bio && (
@@ -337,14 +336,14 @@ export default async function AboutPage() {
               ))}
             </>
           ) : (
-            <article className="max-w-sm w-full rounded-[var(--brand-radius)] border border-black/10 bg-white p-6 text-center shadow-sm">
+            <article className="max-w-sm w-full rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6 text-center">
               <div className="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-full bg-[var(--brand-secondary)]/10 text-[var(--brand-secondary)]">
                 <Users size={40} />
               </div>
-              <h3 className="text-fluid-xl font-black text-[var(--foreground)]">
+              <h3 className="text-fluid-xl font-medium text-[var(--foreground)]">
                 Elvis Omeri
               </h3>
-              <p className="mt-1 text-fluid-base font-bold text-[var(--brand-secondary)]">
+              <p className="mt-1 text-fluid-base font-medium text-[var(--brand-secondary)]">
                 Founder & CEO
               </p>
               <p className="mt-4 text-fluid-sm leading-7 text-[var(--brand-muted-text)]">
@@ -357,7 +356,7 @@ export default async function AboutPage() {
         <div className="mt-10 flex justify-center">
           <Link
             href={staffCtaHref}
-            className="btn-h-responsive inline-flex items-center justify-center rounded-full bg-[var(--brand-accent)] px-6 text-fluid-sm font-black text-[var(--foreground)] transition hover:bg-[#e5ad17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+            className="btn-h-responsive inline-flex items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-accent)] px-6 text-fluid-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[#d4952e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
           >
             {staffCtaLabel}
           </Link>
@@ -366,7 +365,6 @@ export default async function AboutPage() {
 
       {/* Planning the safari with Jackfruit */}
       <Section
-        className="bg-[#eef3eb]"
         eyebrow={planningSection?.subtitle || "Three simple steps"}
         title={planningSection?.title || "Planning the safari with Jackfruit"}
         intro={<CmsRichText html={planningIntro} />}
@@ -375,12 +373,12 @@ export default async function AboutPage() {
           {planningItems.map((item, index) => (
             <div
               key={item}
-              className="flex items-start gap-4 rounded-[var(--brand-radius)] bg-white p-6"
+              className="flex items-start gap-4 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6"
             >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--brand-secondary)] text-white text-fluid-sm font-black">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-secondary)] text-white text-fluid-sm font-medium">
                 {index + 1}
               </span>
-              <p className="text-fluid-sm font-bold leading-6 text-[var(--foreground)]">
+              <p className="text-fluid-sm font-medium leading-6 text-[var(--foreground)]">
                 {item}
               </p>
             </div>
@@ -390,7 +388,7 @@ export default async function AboutPage() {
         <div className="mt-10 flex justify-center">
           <Link
             href="/request-quote"
-            className="btn-h-responsive inline-flex items-center justify-center rounded-full bg-[var(--brand-primary)] px-6 py-3 text-fluid-sm font-black text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+            className="btn-h-responsive inline-flex items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-primary)] px-6 py-3 text-fluid-sm font-medium text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
           >
             Start planning
           </Link>

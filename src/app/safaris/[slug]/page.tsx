@@ -104,19 +104,19 @@ export default async function SafariDetailPage({ params }: Props) {
         ariaLabel={`${displayData.title} - Safari details`}
       />
 
-      <section className="border-y border-black/10 bg-white py-5 sm:py-6">
-        <div className="container-responsive grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+      <section className="border-y border-[var(--hairline)] bg-white py-8 sm:py-10">
+        <div className="container-responsive grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Duration", displayData.duration],
             ["Route", displayData.route],
             ["Comfort", displayData.comfort],
             ["Price", displayData.price],
           ].map(([label, value]) => (
-            <div key={label} className="rounded-[var(--brand-radius)] bg-[var(--background)] p-4 sm:p-5">
-              <p className="text-fluid-xs font-black uppercase tracking-[0.14em] text-[var(--brand-secondary)]">
+            <div key={label} className="rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5">
+              <p className="gold-rule text-fluid-xs font-medium text-[var(--brand-secondary)]">
                 {label}
               </p>
-              <p className="mt-2 text-fluid-sm font-bold leading-6 text-[var(--foreground)]">
+              <p className="mt-2 text-fluid-sm font-medium leading-6 text-[var(--foreground)]">
                 {value}
               </p>
             </div>
@@ -128,11 +128,11 @@ export default async function SafariDetailPage({ params }: Props) {
         <div className="grid gap-10 lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px]">
           <article className="space-y-12">
             <div>
-              <p className="flex items-center gap-2 text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+              <p className="gold-rule flex items-center gap-2 text-fluid-sm font-medium text-[var(--brand-secondary)]">
                 <MapPin size={17} aria-hidden="true" />
                 Route logic
               </p>
-              <h2 className="mt-3 text-fluid-3xl font-black text-[var(--foreground)]">
+              <h2 className="mt-3 text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                 {displayData.startEnd}
               </h2>
               <p className="mt-4 text-fluid-lg leading-fluid-relaxed text-[var(--brand-muted-text)]">
@@ -141,14 +141,14 @@ export default async function SafariDetailPage({ params }: Props) {
             </div>
 
             <div>
-              <h2 className="text-fluid-3xl font-black text-[var(--foreground)]">
+              <h2 className="text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                 Highlights
               </h2>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {displayData.highlightsWithImages.map((highlight: HighlightWithImage, idx: number) => (
                   <div
                     key={highlight.text || idx}
-                    className="flex gap-3 rounded-[var(--brand-radius)] bg-[#eef7f0] p-4 text-fluid-sm font-bold leading-6 text-[var(--foreground)]"
+                    className="flex gap-3 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-4 text-fluid-sm font-medium leading-6 text-[var(--foreground)]"
                   >
                     <CheckCircle2 className="mt-0.5 shrink-0 text-[var(--brand-secondary)]" size={18} aria-hidden="true" />
                     <ContentWithImage
@@ -162,7 +162,7 @@ export default async function SafariDetailPage({ params }: Props) {
             </div>
 
             <div>
-              <p className="flex items-center gap-2 text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+              <p className="gold-rule flex items-center gap-2 text-fluid-sm font-medium text-[var(--brand-secondary)]">
                 <CalendarDays size={17} aria-hidden="true" />
                 Day by day
               </p>
@@ -170,12 +170,12 @@ export default async function SafariDetailPage({ params }: Props) {
                 {displayData.itinerary.map((day: SafariDayWithImage) => (
                   <div
                     key={`${day.day}-${day.title}`}
-                    className="space-y-3 rounded-[var(--brand-radius)] border border-black/10 bg-white p-4 sm:p-5"
+                    className="space-y-3 rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-4 sm:p-5"
                   >
-                    <p className="text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+                    <p className="text-fluid-sm font-medium text-[var(--brand-secondary)]">
                       {day.day}
                     </p>
-                    <h3 className="mt-2 text-fluid-xl font-black text-[var(--foreground)]">
+                    <h3 className="mt-2 text-fluid-xl leading-fluid-tight text-[var(--foreground)]">
                       {day.title}
                     </h3>
                     <div className="mt-3">
@@ -186,7 +186,7 @@ export default async function SafariDetailPage({ params }: Props) {
                         altText={day.title}
                       />
                     </div>
-                    <p className="mt-3 text-fluid-sm font-bold text-[var(--foreground)]">
+                    <p className="mt-3 text-fluid-sm font-medium text-[var(--foreground)]">
                       Meal plan: {day.meals}
                     </p>
                   </div>
@@ -195,11 +195,11 @@ export default async function SafariDetailPage({ params }: Props) {
             </div>
 
             <div>
-              <p className="flex items-center gap-2 text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+              <p className="gold-rule flex items-center gap-2 text-fluid-sm font-medium text-[var(--brand-secondary)]">
                 <BadgeDollarSign size={17} aria-hidden="true" />
                 Price guidance
               </p>
-              <h2 className="mt-3 text-fluid-3xl font-black text-[var(--foreground)]">
+              <h2 className="mt-3 text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                 {displayData.price}
               </h2>
               <p className="mt-3 text-fluid-base leading-8 text-[var(--brand-muted-text)]">
@@ -208,7 +208,7 @@ export default async function SafariDetailPage({ params }: Props) {
                 final cost.
               </p>
               {displayData.note && (
-                <p className="mt-4 rounded-[var(--brand-radius)] bg-[#fff7d7] p-4 text-fluid-sm font-bold leading-6 text-[#5c4a11]">
+                <p className="mt-4 rounded-[var(--brand-radius)] bg-[#fff7d7] p-4 text-fluid-sm font-medium leading-6 text-[#5c4a11]">
                   {displayData.note}
                 </p>
               )}
@@ -216,12 +216,12 @@ export default async function SafariDetailPage({ params }: Props) {
 
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
-                <h2 className="text-fluid-2xl font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-2xl leading-fluid-tight text-[var(--foreground)]">
                   Included
                 </h2>
                 <div className="mt-4 grid gap-3">
                   {displayData.included.map((item: string) => (
-                    <p key={item} className="flex gap-3 text-fluid-sm font-bold leading-6 text-[var(--foreground)]">
+                    <p key={item} className="flex gap-3 text-fluid-sm font-medium leading-6 text-[var(--foreground)]">
                       <CheckCircle2 className="mt-0.5 shrink-0 text-[var(--brand-secondary)]" size={18} aria-hidden="true" />
                       {item}
                     </p>
@@ -229,12 +229,12 @@ export default async function SafariDetailPage({ params }: Props) {
                 </div>
               </div>
               <div>
-                <h2 className="text-fluid-2xl font-black text-[var(--foreground)]">
+                <h2 className="text-fluid-2xl leading-fluid-tight text-[var(--foreground)]">
                   Excluded
                 </h2>
                 <div className="mt-4 grid gap-3">
                   {displayData.excluded.map((item: string) => (
-                    <p key={item} className="flex gap-3 text-fluid-sm font-bold leading-6 text-[var(--foreground)]">
+                    <p key={item} className="flex gap-3 text-fluid-sm font-medium leading-6 text-[var(--foreground)]">
                       <XCircle className="mt-0.5 shrink-0 text-[#a04b36]" size={18} aria-hidden="true" />
                       {item}
                     </p>
@@ -244,19 +244,19 @@ export default async function SafariDetailPage({ params }: Props) {
             </div>
 
             <div>
-              <h2 className="text-fluid-3xl font-black text-[var(--foreground)]">
+              <h2 className="text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                 Accommodation options
               </h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
                 {displayData.accommodations.map((item: { tier: string; options: string }) => (
                   <div
                     key={item.tier}
-                    className="rounded-[var(--brand-radius)] border border-black/10 bg-white p-5"
+                    className="rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5"
                   >
-                    <p className="text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+                    <p className="text-fluid-sm font-medium text-[var(--brand-secondary)]">
                       {item.tier}
                     </p>
-                    <p className="mt-3 text-fluid-sm font-bold leading-6 text-[var(--foreground)]">
+                    <p className="mt-3 text-fluid-sm font-medium leading-6 text-[var(--foreground)]">
                       {item.options}
                     </p>
                   </div>
@@ -280,7 +280,7 @@ export default async function SafariDetailPage({ params }: Props) {
               ))}
 
             <div>
-              <h2 className="flex items-center gap-2 text-fluid-3xl font-black text-[var(--foreground)]">
+              <h2 className="flex items-center gap-2 text-fluid-3xl leading-fluid-tight text-[var(--foreground)]">
                 <HelpCircle size={24} aria-hidden="true" />
                 FAQs
               </h2>
@@ -288,9 +288,9 @@ export default async function SafariDetailPage({ params }: Props) {
                 {displayData.faqs.map((faq: { question: string; answer: string }) => (
                   <details
                     key={faq.question}
-                    className="rounded-[var(--brand-radius)] border border-black/10 bg-white p-5"
+                    className="rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5"
                   >
-                    <summary className="cursor-pointer text-fluid-lg font-black text-[var(--foreground)]">
+                    <summary className="cursor-pointer text-fluid-lg font-medium text-[var(--foreground)]">
                       {faq.question}
                     </summary>
                     <p className="mt-3 text-fluid-sm leading-7 text-[var(--brand-muted-text)]">
@@ -302,7 +302,7 @@ export default async function SafariDetailPage({ params }: Props) {
             </div>
 
             <div className="rounded-[var(--brand-radius)] bg-[var(--brand-primary)] p-6 text-white">
-              <h2 className="text-fluid-2xl font-black">Want this adjusted?</h2>
+              <h2 className="text-fluid-2xl font-medium">Want this adjusted?</h2>
               <p className="mt-3 text-fluid-sm leading-7 text-white/76">
                 Jackfruit Safaris can change the start point, lodge tier,
                 pacing, activity mix, and final night based on flight timing or
@@ -311,7 +311,7 @@ export default async function SafariDetailPage({ params }: Props) {
               <Link
                 href="/request-quote"
                 title="Request a custom safari quote for this itinerary"
-                className="mt-5 btn-h-responsive inline-flex rounded-full bg-[var(--brand-accent)] px-5 py-3 text-fluid-sm font-black text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="mt-5 btn-h-responsive inline-flex rounded-[var(--brand-button-radius)] bg-[var(--brand-accent)] px-5 py-3 text-fluid-sm font-medium text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 Customize this itinerary
               </Link>

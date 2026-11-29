@@ -12,6 +12,16 @@ import {
 } from "@/lib/cms-data";
 import { getPageSection, getSectionText } from "@/lib/cms-page-content";
 
+type Experience = {
+  slug: string;
+  title?: string;
+  name?: string;
+  icon?: string;
+  featured_image_url?: string;
+  image?: string;
+  summary?: string;
+};
+
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -32,12 +42,12 @@ export default async function ExperiencesPage() {
 
   // Use CMS data if available, otherwise fall back to hardcoded content
   const displayedExperiences = experiences.length
-    ? experiences.map((e: any) => ({
+    ? experiences.map((e: Experience) => ({
         slug: e.slug,
-        title: e.name || e.title,
+        title: e.name || e.title || "",
         icon: e.icon || hardcodedExperiences.find(h => h.slug === e.slug)?.icon || "star",
-        featured_image_url: e.featured_image_url || e.image,
-        summary: e.summary,
+        featured_image_url: e.featured_image_url || e.image || "",
+        summary: e.summary || "",
       }))
     : hardcodedExperiences.map((e) => ({
       slug: e.slug,
@@ -101,30 +111,30 @@ export default async function ExperiencesPage() {
         eyebrow={gridSection?.subtitle || undefined}
         title={gridSection?.title || undefined}
       >
-        <div className="grid gap-6 sm:grid-cols-2">
-          {displayedExperiences.map((experience: any) => {
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {displayedExperiences.map((experience: Experience) => {
             const Icon = iconMap[experience.icon as keyof typeof iconMap] || ArrowRight;
             return (
               <Link
                 key={experience.slug}
                 href={`/experiences/${experience.slug}`}
                 title="Explore experience details"
-                className="group overflow-hidden rounded-[var(--brand-radius)] border border-black/10 bg-white shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+                className="group overflow-hidden rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white transition-shadow hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 <div
-                  className="img-h-lg bg-cover bg-center transition duration-500 group-hover:scale-[1.03]"
+                  className="img-h-lg bg-cover bg-center"
                   style={{ backgroundImage: `url(${experience.featured_image_url || experience.image || ""})` }}
                   aria-hidden="true"
                 />
                 <div className="p-5 sm:p-6">
-                  <Icon className="text-[var(--brand-secondary)]" size={26} aria-hidden="true" />
-                  <h2 className="mt-3 text-fluid-xl font-black text-[var(--foreground)]">
+                  <Icon className="text-[var(--brand-secondary)]" size={24} aria-hidden="true" />
+                  <h2 className="mt-3 text-fluid-xl leading-fluid-tight text-[var(--foreground)]">
                     {experience.title}
                   </h2>
                   <p className="mt-3 text-fluid-sm leading-7 text-[var(--brand-muted-text)]">
                     {experience.summary}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-fluid-sm font-black text-[var(--brand-primary)]">
+                  <span className="mt-5 inline-flex items-center gap-2 text-fluid-sm font-medium text-[var(--brand-primary)]">
                     Explore experience
                     <ArrowRight size={16} aria-hidden="true" />
                   </span>

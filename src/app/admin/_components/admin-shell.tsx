@@ -72,7 +72,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden flex items-center justify-center size-10 rounded-lg border border-gray-300 text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+            className="lg:hidden flex items-center justify-center size-10 rounded-[var(--brand-button-radius)] border border-gray-300 text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
             aria-label="Close navigation"
           >
             <X size={20} />
@@ -103,7 +103,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <form action={logout}>
               <button
                 type="submit"
-                className="text-sm text-gray-600 hover:text-gray-900"
+                className="text-sm text-gray-600 hover:text-gray-900 rounded-[var(--brand-button-radius)] px-3 py-1.5 hover:bg-gray-100"
               >
                 Sign out
               </button>
@@ -126,7 +126,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setSidebarOpen(true)}
-          className="flex items-center justify-center size-10 rounded-lg border border-gray-300 text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+          className="flex items-center justify-center size-10 rounded-[var(--brand-button-radius)] border border-gray-300 text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
           aria-label="Open navigation menu"
         >
           <Menu size={20} />

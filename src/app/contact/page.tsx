@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { QuoteForm } from "@/components/quote-form";
-import { CmsRichText } from "@/components/cms-rich-text";
 import { HeroSection } from "@/components/hero-section";
 import { Section } from "@/components/section";
 import { site, pageHeroFallbacks } from "@/lib/content";
@@ -15,6 +14,13 @@ import {
   getSectionObjectList,
   getSectionText,
 } from "@/lib/cms-page-content";
+
+type ContactItem = {
+  icon: string;
+  label: string;
+  value?: string;
+  value_source?: string;
+};
 
 export const metadata: Metadata = {
   title: "Contact Jackfruit Safaris",
@@ -44,11 +50,10 @@ export default async function ContactPage() {
   const iconMap = { Mail, Phone, MapPin };
 
   // Resolve values from site_settings where available, fallback to hardcoded site
-  const resolvedItems = contactItems.map((item) => {
-    const itemData = item as any;
-    let value = itemData.value || "";
-    if (itemData.value_source && settings) {
-      const sourceKey = itemData.value_source.replace("site_settings.", "");
+  const resolvedItems = contactItems.map((item: ContactItem) => {
+    let value = item.value || "";
+    if (item.value_source && settings) {
+      const sourceKey = item.value_source.replace("site_settings.", "");
       if (settings[sourceKey]) {
         value = settings[sourceKey] as string;
       }
@@ -79,12 +84,12 @@ export default async function ContactPage() {
             {resolvedItems.map((item) => {
               const Icon = iconMap[item.icon as keyof typeof iconMap] || Mail;
               return (
-                <div key={item.label} className="rounded-[var(--brand-radius)] border border-black/10 bg-white p-5 sm:p-6">
-                  <p className="flex items-center gap-2 text-fluid-sm font-black uppercase tracking-[0.16em] text-[var(--brand-secondary)]">
+                <div key={item.label} className="rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-5 sm:p-6">
+                  <p className="gold-rule flex items-center gap-2 text-fluid-sm font-medium text-[var(--brand-secondary)]">
                     <Icon size={17} aria-hidden="true" />
                     {item.label}
                   </p>
-                  <p className="mt-2 text-fluid-lg font-black text-[var(--foreground)]">
+                  <p className="mt-2 text-fluid-lg font-medium text-[var(--foreground)]">
                     {item.value}
                   </p>
                 </div>

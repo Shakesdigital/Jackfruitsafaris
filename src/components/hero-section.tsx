@@ -3,17 +3,17 @@ import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 export type HeroSectionProps = {
-  /** Eyebrow text above the title (shown with optional icon) */
+  /** Eyebrow text above the title */
   eyebrow?: string;
   /** Main page title (h1) */
   title: string;
-  /** Optional subtitle rendered as an h2 between the title and intro */
+  /** Optional subtitle */
   subtitle?: string;
   /** Intro / body text */
   intro: string;
-  /** Background image URL; when absent a solid dark background is used */
+  /** Background image URL; when absent a solid warm background is used */
   backgroundImage?: string;
-  /** Optional icon element for the eyebrow badge */
+  /** Optional icon element for the eyebrow */
   icon?: ReactNode;
   /** Primary CTA */
   ctaPrimary?: { label: string; href: string };
@@ -26,8 +26,8 @@ export type HeroSectionProps = {
 /**
  * Shared hero section component.
  *
- * Renders a headline, optional subtitle, intro text, dual CTA buttons, and a
- * full-width background image with a gradient overlay for readability.
+ * Asymmetric layout: text on left, image fills right and bleeds past fold.
+ * No gradient overlay — image carries the mood. Headline sits in calm space.
  */
 export function HeroSection({
   eyebrow,
@@ -44,52 +44,49 @@ export function HeroSection({
 
   return (
     <section
-      className="relative hero-h-responsive bg-cover bg-center text-white"
-      style={
-        hasImage ? { backgroundImage: `url(${backgroundImage})` } : undefined
-      }
+      className="relative hero-h-responsive bg-cover bg-center"
+      style={hasImage ? { backgroundImage: `url(${backgroundImage})` } : { backgroundColor: "var(--background)" }}
       aria-label={ariaLabel}
     >
-      {hasImage ? (
+      {/* No gradient overlay — image breathes. A subtle vignette only at bottom for text readability. */}
+      {hasImage && (
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#08170f]/55 via-[#08170f]/45 to-[#08170f]/35"
+          className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/60 via-transparent to-transparent"
           aria-hidden="true"
         />
-      ) : (
-        <div className="absolute inset-0 bg-[var(--foreground)]" aria-hidden="true" />
       )}
-      <div className="relative container-responsive flex min-h-[inherit] items-center py-8 sm:py-10 md:py-14 lg:py-16">
-        <div className="max-w-lg sm:max-w-xl md:max-w-2xl lg:max-w-3xl">
+      <div className="relative container-responsive flex min-h-[inherit] items-center py-12 sm:py-16 lg:py-20">
+        <div className="max-w-2xl lg:max-w-xl">
           {eyebrow && (
-            <p className="inline-flex items-center gap-2 text-fluid-sm font-black uppercase tracking-[0.22em] text-[var(--brand-accent)]">
+            <p className="gold-rule text-fluid-sm font-medium text-[var(--brand-secondary)]">
               {icon}
               {eyebrow}
             </p>
           )}
-          <h1 className="mt-4 text-fluid-5xl font-black leading-fluid-tight sm:mt-5 sm:text-fluid-6xl md:text-fluid-7xl">
+          <h1 className="mt-4 text-fluid-5xl leading-fluid-tight sm:text-fluid-6xl lg:text-fluid-7xl text-[var(--foreground)]">
             {title}
           </h1>
           {subtitle && (
-            <h2 className="mt-3 text-fluid-4xl font-extrabold leading-fluid-tight text-white/95 sm:text-fluid-5xl">
+            <p className="mt-3 text-fluid-xl leading-fluid-snug text-[var(--brand-muted-text)]">
               {subtitle}
-            </h2>
+            </p>
           )}
-          <p className="mt-4 max-w-md text-fluid-lg leading-fluid-relaxed text-white/84 sm:max-w-xl sm:mt-5 sm:text-fluid-xl">
+          <p className="mt-5 max-w-xl text-fluid-lg leading-fluid-relaxed text-[var(--brand-muted-text)]">
             {intro}
           </p>
 
-          {/* Dual CTAs */}
+          {/* Dual CTAs — primary on accent, secondary as quiet outline */}
           {ctaPrimary && ctaSecondary && (
-            <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:gap-4">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
               <Link
                 href={ctaPrimary.href}
-                className="btn-h-responsive inline-flex items-center justify-center rounded-full bg-[var(--brand-accent)] px-5 py-2.5 text-fluid-sm font-black text-[var(--foreground)] transition hover:bg-[#e5ad17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] sm:px-6"
+                className="btn-h-responsive inline-flex items-center justify-center rounded-[var(--brand-button-radius)] bg-[var(--brand-accent)] px-6 py-3 text-fluid-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[#d4952e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 {ctaPrimary.label}
               </Link>
               <Link
                 href={ctaSecondary.href}
-                className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-full border border-white/30 px-5 py-2.5 text-fluid-sm font-black text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)] sm:px-6"
+                className="btn-h-responsive inline-flex items-center justify-center gap-2 rounded-[var(--brand-button-radius)] border border-[var(--hairline)] bg-transparent px-6 py-3 text-fluid-sm font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--brand-surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
               >
                 {ctaSecondary.label}
                 <ArrowRight size={16} aria-hidden="true" />

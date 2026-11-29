@@ -34,25 +34,21 @@ export async function SiteFooter({ settings }: { settings?: PublicSiteSettings |
             className="mb-2 inline-flex"
             aria-label={`${settings?.business_name || "Jackfruit Safaris"} - Home`}
           >
-            <div className="inline-flex items-center justify-center rounded-lg bg-white p-2 sm:p-3 shadow-sm">
-              <img
-                src="/images/jackfruit-safaris-logo-transparent.png"
-                alt={`${settings?.business_name || "Jackfruit Safaris"} logo`}
-                className="h-14 w-auto object-contain sm:h-16"
-                width="108"
-                height="64"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+            <img
+              src="/images/jackfruit-safaris-logo-transparent.png"
+              alt={`${settings?.business_name || "Jackfruit Safaris"} logo`}
+              className="h-14 w-auto object-contain sm:h-16"
+              width="108"
+              height="64"
+              loading="lazy"
+              decoding="async"
+            />
           </Link>
           <p className="mt-2 text-fluid-sm leading-7" style={{ color: "var(--footer-muted-text)" }}>
             {settings?.footer_about ||
               "Jackfruit Safaris is a Jinja-based tour operator crafting private Uganda safaris, gorilla trekking, Nile adventures, cultural experiences, and reliable transport — planned from the heart of East Africa."}
           </p>
-          <p
-            className="mt-2 text-fluid-xs font-black uppercase tracking-[0.24em] text-[var(--brand-accent)]"
-          >
+          <p className="mt-2 text-fluid-xs font-medium text-[var(--brand-accent)]">
             {settings?.business_name || "Jackfruit Safaris"}
           </p>
 
@@ -61,7 +57,7 @@ export async function SiteFooter({ settings }: { settings?: PublicSiteSettings |
         {/* Quick Links */}
         <div className="flex flex-col">
           <h2
-            className="text-fluid-sm font-black uppercase tracking-[0.18em] text-[var(--footer-muted-text)]"
+            className="text-fluid-sm font-medium text-[var(--footer-muted-text)]"
             style={{ color: "var(--footer-muted-text)" }}
           >
             Quick Links
@@ -83,7 +79,7 @@ export async function SiteFooter({ settings }: { settings?: PublicSiteSettings |
         {/* Contact */}
         <div className="flex flex-col">
           <h2
-            className="text-fluid-sm font-black uppercase tracking-[0.18em]"
+            className="text-fluid-sm font-medium"
             style={{ color: "var(--footer-muted-text)" }}
           >
             Contact
@@ -113,7 +109,7 @@ export async function SiteFooter({ settings }: { settings?: PublicSiteSettings |
                     href={href}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-semibold capitalize hover:underline"
+                    className="font-medium hover:underline"
                     style={{ color: "var(--footer-text)" }}
                   >
                     {label}
@@ -136,7 +132,7 @@ export async function SiteFooter({ settings }: { settings?: PublicSiteSettings |
           href="https://shakesdigital.com/"
           target="_blank"
           rel="noreferrer"
-          className="font-semibold text-white underline decoration-white/60 underline-offset-4 transition-colors hover:text-[var(--brand-accent)] hover:decoration-[var(--brand-accent)]"
+          className="font-medium text-white underline decoration-white/60 underline-offset-4 transition-colors hover:text-[var(--brand-accent)] hover:decoration-[var(--brand-accent)]"
         >
           Shakes Digital
         </a>
