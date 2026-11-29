@@ -200,7 +200,7 @@ export default async function Home() {
         title={getStringValue(featuredSafarisSection, "title", "Start with a proven Uganda route")}
         intro={<CmsRichText html={getSectionText(featuredSafarisSection, "intro", "Choose a ready itinerary or ask Jackfruit Safaris to adjust the route, dates, accommodation tier, and pace around your group.")} />}
       >
-        <Carousel>
+        <Carousel loop desktopCount={3}>
           {safaris.map((safari: any) => (
             <SafariCard key={safari.slug} safari={{
               slug: safari.slug,

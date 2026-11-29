@@ -14,7 +14,7 @@ export async function StickyQuoteCard({
   const settings = await getSiteSettings();
 
   return (
-    <aside className="w-full space-y-4">
+    <aside className="w-full space-y-4 sticky top-24 lg:top-28 xl:top-32">
       <QuoteForm
         sourcePage={sourcePage}
         defaultService={defaultService}
