@@ -5,27 +5,27 @@ import {
   MapPin,
   MessageCircle,
   ShieldCheck,
-  UserCircle2 as UserCircle,
 } from "lucide-react";
 import { CmsRichText } from "@/components/cms-rich-text";
 import { HeroSection } from "@/components/hero-section";
 import { SafariCard } from "@/components/safari-card";
 import { Carousel } from "@/components/carousel";
+import { ReviewsCarousel } from "@/components/reviews-carousel";
 import { AccreditationLogos } from "@/components/accreditation-logos";
 import { Section } from "@/components/section";
 import {
   experiences as hardcodedExperiences,
   iconMap,
   safaris as hardcodedSafaris,
-  testimonials as hardcodedTestimonials,
   trustItems as hardcodedTrustItems,
   images,
   pageHeroFallbacks,
 } from "@/lib/content";
+import { getAllReviews } from "@/lib/reviews";
+import { tripadvisorSummary } from "@/lib/tripadvisor-reviews";
 import {
   getPublishedSafaris,
   getPublishedExperiences,
-  getPublishedReviews,
   getPublishedTrustItems,
   getPublishedFeatures,
   getSiteSettings,
@@ -95,23 +95,16 @@ function getStringValue(
   return fallback;
 }
 
-// Truncate a review quote into a brief preview
-function truncateBrief(text: string | undefined, maxLen: number = 120): string {
-  if (!text) return "";
-  if (text.length <= maxLen) return text;
-  return text.slice(0, maxLen).trimEnd() + "…";
-}
-
 export default async function Home() {
   // Fetch CMS data
-  const [cmsSafaris, cmsExperiences, cmsTestimonials, trustItems, features, settings, pageSections] = await Promise.all([
+  const [cmsSafaris, cmsExperiences, trustItems, features, settings, pageSections, testimonials] = await Promise.all([
     getPublishedSafaris(),
     getPublishedExperiences(),
-    getPublishedReviews(),
     getPublishedTrustItems(),
     getPublishedFeatures(),
     getSiteSettings(),
     getPublishedPageContentSections("/"),
+    getAllReviews(),
   ]);
 
   const trustBarSection = getPageSection(pageSections, "trust_bar");
@@ -147,23 +140,6 @@ export default async function Home() {
 
   const experiences = cmsExperiences.length ? cmsExperiences : hardcodedExperiences.map(e => ({
     slug: e.slug, title: e.title, icon: e.icon, image: e.image, summary: e.summary,
-  }));
-
-  type Testimonial = {
-  guest_name?: string;
-  name?: string;
-  trip_type?: string;
-  trip?: string;
-  quote: string;
-  image_url?: string;
-  avatar_url?: string;
-};
-
-  const testimonials = (cmsTestimonials.length ? cmsTestimonials : hardcodedTestimonials).map((t: Testimonial) => ({
-    guest_name: t.guest_name || t.name || "",
-    trip_type: t.trip_type || t.trip || "",
-    quote: t.quote || "",
-    image_url: t.image_url || t.avatar_url || "",
   }));
 
   const fallbackFeatures = getSectionStringList(whyUgandaSection, "fallback_features", [
@@ -409,44 +385,13 @@ export default async function Home() {
       <Section
         eyebrow={getStringValue(reviewsSection, "subtitle", "Reviews and planning proof")}
         title={getStringValue(reviewsSection, "title", "Confidence before the first road mile")}
-        intro={<CmsRichText html={getSectionText(reviewsSection, "intro", "The new inquiry flow puts trust, price guidance, route logic, and WhatsApp access close to every major booking decision.")} />}
+        intro={<CmsRichText html={getSectionText(reviewsSection, "intro", "Verified reviews from travellers who explored Uganda with Jackfruit Safaris, imported from our Tripadvisor listing.")} />}
       >
-        <Carousel loop>
-          {testimonials.map((review: Testimonial, index: number) => (
-            <article key={review.guest_name || index} className="flex flex-col rounded-[var(--brand-radius)] border border-[var(--hairline)] bg-white p-6">
-              <div className="flex items-start gap-3">
-                {review.image_url ? (
-                  <img
-                    src={review.image_url}
-                    alt={review.guest_name}
-                    className="h-10 w-10 rounded-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    sizes="40px"
-                  />
-                ) : (
-                  <UserCircle size={40} className="text-[var(--brand-muted-text)]" />
-                )}
-                <p className="text-fluid-sm font-medium text-[var(--brand-secondary)]">
-                  {review.trip_type}
-                </p>
-              </div>
-              <p className="mt-4 text-fluid-lg leading-8 text-[var(--foreground)]">
-                &ldquo;{truncateBrief(review.quote)}&rdquo;
-              </p>
-              <p className="mt-4 text-fluid-sm font-medium text-[var(--brand-muted-text)]">
-                {review.guest_name}
-              </p>
-              <Link
-                href="/reviews"
-                className="mt-auto inline-flex items-center gap-1 self-start text-fluid-sm font-medium text-[var(--brand-secondary)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
-              >
-                Read more
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </article>
-          ))}
-        </Carousel>
+        <ReviewsCarousel
+          reviews={testimonials}
+          sourceUrl={tripadvisorSummary.url}
+          sourceLabel={tripadvisorSummary.source}
+        />
       </Section>
 
       {/* CTA Section */}
