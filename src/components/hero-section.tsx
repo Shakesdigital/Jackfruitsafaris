@@ -48,10 +48,17 @@ export function HeroSection({
       style={hasImage ? { backgroundImage: `url(${backgroundImage})` } : { backgroundColor: "var(--background)" }}
       aria-label={ariaLabel}
     >
-      {/* No gradient overlay — image breathes. A subtle vignette only at bottom for text readability. */}
+      {/* Gentle black overlay for text readability — subtle, not heavy */}
       {hasImage && (
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/50 via-transparent to-transparent"
+          className="absolute inset-0 bg-black/25"
+          aria-hidden="true"
+        />
+      )}
+      {/* Bottom vignette for extra text contrast */}
+      {hasImage && (
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-[var(--background)]/40 via-transparent to-transparent"
           aria-hidden="true"
         />
       )}

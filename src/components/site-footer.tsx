@@ -134,7 +134,7 @@ export async function SiteFooter({ settings }: { settings?: PublicSiteSettings |
           href="https://shakesdigital.com/"
           target="_blank"
           rel="noreferrer"
-          className="font-medium text-white underline decoration-white/60 underline-offset-4 transition-colors hover:text-[var(--brand-accent)] hover:decoration-[var(--brand-accent)]"
+          className="font-medium text-white transition-colors hover:text-[var(--brand-accent)]"
         >
           Shakes Digital
         </a>
