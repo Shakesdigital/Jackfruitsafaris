@@ -9,7 +9,7 @@ import type { PublicSiteSettings } from "@/lib/site-settings";
 
 export async function SiteFooter({ settings }: { settings?: PublicSiteSettings | null }) {
   let mainNavigation: NavItem[] = [];
-  const footerBg = settings?.footer_background_color || "#1a5c4a"; // Darker green for better contrast
+  const footerBg = "#1a5c4a"; // Darker green for better contrast — hardcoded per design
 
   try {
     mainNavigation = await getMenuItemsByLocation("main");
